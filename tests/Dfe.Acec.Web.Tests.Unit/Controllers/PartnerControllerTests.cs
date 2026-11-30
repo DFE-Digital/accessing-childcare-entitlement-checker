@@ -327,7 +327,6 @@ public class PartnerControllerTests : IDisposable
     [Theory]
     [InlineData(PartnerBenefitsOption.CarersAllowance, null, nameof(PartnerController.PartnerChildcareSupport))]
     [InlineData(PartnerBenefitsOption.ContributionBasedEmploymentAndSupportAllowance, null, nameof(PartnerController.PartnerChildcareSupport))]
-    [InlineData(PartnerBenefitsOption.EmploymentAndSupportAllowance, null, nameof(PartnerController.PartnerChildcareSupport))]
     [InlineData(PartnerBenefitsOption.GuaranteedElementOfPensionCredit, null, nameof(PartnerController.PartnerChildcareSupport))]
     [InlineData(PartnerBenefitsOption.IncapacityBenefit, null, nameof(PartnerController.PartnerChildcareSupport))]
     [InlineData(PartnerBenefitsOption.LimitedCapabilityForWorkElementOfUC, null, nameof(PartnerController.PartnerChildcareSupport))]

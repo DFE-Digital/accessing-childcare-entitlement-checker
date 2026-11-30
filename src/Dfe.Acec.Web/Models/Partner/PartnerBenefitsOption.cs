@@ -10,9 +10,6 @@ public enum PartnerBenefitsOption
     [Display(Name = "Contribution-based Employment and Support Allowance")]
     ContributionBasedEmploymentAndSupportAllowance,
 
-    [Display(Name = "Employment and support allowance (ESA)")]
-    EmploymentAndSupportAllowance,
-
     [Display(Name = "Guaranteed element of Pension Credit")]
     GuaranteedElementOfPensionCredit,
 

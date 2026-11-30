@@ -147,7 +147,6 @@ public class JourneyStateToEntitlementRequestMapperTests
 
             Benefits =
             [
-                BenefitsOption.EmploymentAndSupportAllowance,
                 BenefitsOption.GuaranteedElementOfPensionCredit,
                 BenefitsOption.IncapacityBenefit,
                 BenefitsOption.LimitedCapabilityForWorkElementOfUC,
@@ -184,7 +183,6 @@ public class JourneyStateToEntitlementRequestMapperTests
         Assert.Contains(ChildRelatedBenefit.EducationHealthAndCarePlan, mappedChild.ChildRelatedBenefits);
         Assert.Contains(ChildRelatedBenefit.PersonalIndependencePayment, mappedChild.ChildRelatedBenefits);
 
-        Assert.Contains(PersonBenefit.EmploymentAndSupportAllowance, result.User.Benefits);
         Assert.Contains(PersonBenefit.GuaranteedElementOfPensionCredit, result.User.Benefits);
         Assert.Contains(PersonBenefit.IncapacityBenefit, result.User.Benefits);
         Assert.Contains(PersonBenefit.LimitedCapabilityForWorkElementOfUC, result.User.Benefits);

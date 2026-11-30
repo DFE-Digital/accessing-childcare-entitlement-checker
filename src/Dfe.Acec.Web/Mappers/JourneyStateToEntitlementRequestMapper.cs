@@ -207,9 +207,6 @@ public class JourneyStateToEntitlementRequestMapper
             BenefitsOption.ContributionBasedEmploymentAndSupportAllowance =>
                 PersonBenefit.ContributionBasedEmploymentAndSupportAllowance,
 
-            BenefitsOption.EmploymentAndSupportAllowance =>
-                PersonBenefit.EmploymentAndSupportAllowance,
-
             BenefitsOption.GuaranteedElementOfPensionCredit =>
                 PersonBenefit.GuaranteedElementOfPensionCredit,
 
