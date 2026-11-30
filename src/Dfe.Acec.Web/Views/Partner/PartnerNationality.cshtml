@@ -18,7 +18,7 @@
         <form method="post" novalidate>
             <input type="hidden" asp-for="ReturnTo" />
 
-            <app-checkboxes for="PartnerNationalityOptions" exclusive-value="NationalityOption.CitizenOfADifferentCountry">
+            <app-checkboxes for="PartnerNationalityOptions">
                 <p class="govuk-body">
                     @Localizer["This helps us give you more accurate results."]
                 </p>
