@@ -48,20 +48,14 @@
   <data name="ServiceName">
     <value>Check if you are eligible for childcare funding</value>
   </data>
-    <data name="Need help?" xml:space="preserve">
-        <value>Need help?</value>
-    </data>
-    <data name="If you have a question, or want to report a problem with this service," xml:space="preserve">
-        <value>If you have a question, or want to report a problem with this service,</value>
-    </data>
-    <data name="contact us" xml:space="preserve">
-        <value>contact us</value>
+    <data name="fill in this short feedback form (opens in a new tab)" xml:space="preserve">
+        <value>fill in this short feedback form (opens in a new tab)</value>
     </data>
     <data name="Give feedback" xml:space="preserve">
         <value>Give feedback</value>
     </data>
-    <data name="Your feedback matters and will help us improve this service. Fill in our short" xml:space="preserve">
-        <value>Your feedback matters and will help us improve this service. Fill in our short</value>
+    <data name="To help improve this service or report a problem," xml:space="preserve">
+        <value>To help improve this service or report a problem,</value>
     </data>
     <data name="feedback form" xml:space="preserve">
         <value>feedback form</value>
