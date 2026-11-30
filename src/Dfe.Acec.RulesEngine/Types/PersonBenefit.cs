@@ -4,7 +4,6 @@ public enum PersonBenefit
 {
     CarersAllowance,
     ContributionBasedEmploymentAndSupportAllowance,
-    EmploymentAndSupportAllowance,
     GuaranteedElementOfPensionCredit,
     IncapacityBenefit,
     LimitedCapabilityForWorkRelatedActivity,

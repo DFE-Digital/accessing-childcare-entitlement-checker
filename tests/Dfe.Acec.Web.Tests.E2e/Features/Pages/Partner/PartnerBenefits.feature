@@ -17,7 +17,6 @@ Scenario: Page load
 		| Name                                                 |
         | Carer's Allowance                                    |
 		| Contribution-based Employment and Support Allowance  |
-		| Employment and support allowance (ESA)               |
 		| Guaranteed element of Pension Credit                 |
 		| Incapacity Benefit                                   |
 		| Limited capability for work related activity (LCWRA) |

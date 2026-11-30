@@ -692,7 +692,6 @@ public class UserControllerTests : IDisposable
     [Theory]
     [InlineData(BenefitsOption.CarersAllowance, null, nameof(UserController.ChildcareSupport))]
     [InlineData(BenefitsOption.ContributionBasedEmploymentAndSupportAllowance, null, nameof(UserController.ChildcareSupport))]
-    [InlineData(BenefitsOption.EmploymentAndSupportAllowance, null, nameof(UserController.ChildcareSupport))]
     [InlineData(BenefitsOption.GuaranteedElementOfPensionCredit, null, nameof(UserController.ChildcareSupport))]
     [InlineData(BenefitsOption.IncapacityBenefit, null, nameof(UserController.ChildcareSupport))]
     [InlineData(BenefitsOption.LimitedCapabilityForWorkElementOfUC, null, nameof(UserController.ChildcareSupport))]
