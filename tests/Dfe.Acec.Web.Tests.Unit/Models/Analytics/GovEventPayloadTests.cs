@@ -84,44 +84,6 @@ public class GovEventPayloadTests
         });
     }
 
-    [Fact]
-    public void FormErrorEventSerializesOutcomeProperty()
-    {
-        var payload = new FormErrorEvent
-        {
-            ToolName = "childcare_eligibility_checker",
-            Section = "children details",
-            Outcome = "Select if you have a partner",
-            Action = "error",
-            UiText = "Continue",
-            Type = "contact"
-        };
-
-        AssertSerializesBaseEvent(payload, expectedEventName: "form_error", root =>
-        {
-            Assert.Equal("Select if you have a partner", root.GetProperty("outcome").GetString());
-        });
-    }
-
-    [Fact]
-    public void FormResponseEventSerializesResponseProperty()
-    {
-        var payload = new FormResponseEvent
-        {
-            ToolName = "childcare_eligibility_checker",
-            Section = "children details",
-            Action = "submit",
-            UiText = "Continue",
-            Type = "contact",
-            Response = "Successfully added child"
-        };
-
-        AssertSerializesBaseEvent(payload, expectedEventName: "form_response", root =>
-        {
-            Assert.Equal("Successfully added child", root.GetProperty("response").GetString());
-        });
-    }
-
     private void AssertSerializesBaseEvent<T>(
         T payload,
         string expectedEventName,

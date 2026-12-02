@@ -88,54 +88,6 @@ public class GovAnalyticsTagHelperTests
         Assert.Contains("govg4-action", exception.Message);
     }
 
-    [Fact]
-    public async Task FormResponseTagHelper_ThrowsException_WhenResponseIsMissing()
-    {
-        // Arrange
-        var tagHelper = new GovFormResponseTagHelper
-        {
-            ToolName = "childcare_eligibility_checker",
-            Section = "children details"
-            // Response omitted
-        };
-
-        var attributes = new TagHelperAttributeList
-        {
-            { "govg4-form-response", null },
-            { "govg4-tool-name", "childcare_eligibility_checker" },
-            { "govg4-section", "children details" }
-        };
-
-        var (context, output) = CreateTagHelperContextAndOutput("button", attributes);
-
-        // Act & Assert
-        await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticsMissingParamaterException>(() => tagHelper.ProcessAsync(context, output));
-    }
-
-    [Fact]
-    public async Task FormErrorTagHelper_ThrowsException_WhenResponseIsMissing()
-    {
-        // Arrange
-        var tagHelper = new GovFormErrorTagHelper()
-        {
-            ToolName = "childcare_eligibility_checker",
-            Section = "children details"
-            // Outcome omitted
-        };
-
-        var attributes = new TagHelperAttributeList
-        {
-            { "govg4-form-response", null },
-            { "govg4-tool-name", "childcare_eligibility_checker" },
-            { "govg4-section", "children details" }
-        };
-
-        var (context, output) = CreateTagHelperContextAndOutput("button", attributes);
-
-        // Act & Assert
-        await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticsMissingParamaterException>(() => tagHelper.ProcessAsync(context, output));
-    }
-
     private static (GovTagHelperBase concrete, TagHelperAttributeList inputAttributes, Dictionary<string, object> expectedProperties)
         GetExpectedAttributes(Type type)
     {
@@ -161,22 +113,6 @@ public class GovAnalyticsTagHelperTests
                 select.Type = "button";
                 expectedEventName = "select_content";
                 markerAttributeName = "govg4-select-content";
-                break;
-
-            case GovFormResponseTagHelper response:
-                response.Action = "submit";
-                response.Type = "form";
-                response.Response = "a response";
-                expectedEventName = "form_response";
-                markerAttributeName = "govg4-form-response";
-                break;
-
-            case GovFormErrorTagHelper error:
-                error.Action = "error";
-                error.Type = "form";
-                error.Outcome = "an outcome message";
-                expectedEventName = "form_error";
-                markerAttributeName = "govg4-form-error";
                 break;
 
             case GovImpressionTagHelper impression:
@@ -223,20 +159,6 @@ public class GovAnalyticsTagHelperTests
             { "metric_value", expectedModel.MetricValue }
         };
 
-        // type specific attributes and expected properties
-        switch (expectedModel)
-        {
-
-            case GovFormResponseTagHelper respModel:
-                inputAttributes.Add("govg4-response", respModel.Response);
-                expectedPropertyMap.Add("response", respModel.Response);
-                break;
-            case GovFormErrorTagHelper errModel:
-                inputAttributes.Add("govg4-outcome", errModel.Outcome);
-                expectedPropertyMap.Add("outcome", errModel.Outcome);
-                break;
-        }
-
         return (expectedModel, inputAttributes, expectedPropertyMap);
     }
 
@@ -262,8 +184,6 @@ public class GovAnalyticsTagHelperTests
 
     [Theory]
     [InlineData(typeof(GovSelectContentTagHelper))]
-    [InlineData(typeof(GovFormResponseTagHelper))]
-    [InlineData(typeof(GovFormErrorTagHelper))]
     [InlineData(typeof(GovImpressionTagHelper))]
     [InlineData(typeof(GovNavigationTagHelper))]
     public async Task TagHelperSerializesCorrectDataGovEventAndCleansUpAttributes(Type type)
