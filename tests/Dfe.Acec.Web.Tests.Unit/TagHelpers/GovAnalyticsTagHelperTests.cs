@@ -190,7 +190,7 @@ public class GovAnalyticsTagHelperTests
                 navigation.Action = "navigation";
                 navigation.Type = "a";
                 expectedEventName = "navigation";
-                markerAttributeName = "govg4-impression";
+                markerAttributeName = "govg4-navigation";
                 break;
 
 
@@ -240,6 +240,26 @@ public class GovAnalyticsTagHelperTests
         return (expectedModel, inputAttributes, expectedPropertyMap);
     }
 
+    private void AssertJsonValue<T>(T expectedValue, JsonElement propertyElement, string propertyName)
+    {
+        switch (expectedValue)
+        {
+            case string expectedString:
+                Assert.Equal(JsonValueKind.String, propertyElement.ValueKind);
+                Assert.Equal(expectedString, propertyElement.GetString());
+                break;
+
+            case int expectedInt:
+                Assert.Equal(JsonValueKind.Number, propertyElement.ValueKind);
+                Assert.Equal(expectedInt, propertyElement.GetInt32());
+                break;
+
+            default:
+                Assert.Fail($"Unsupported expected value type '{expectedValue?.GetType().Name}' for property '{propertyName}'.");
+                break;
+        }
+    }
+
     [Theory]
     [InlineData(typeof(GovSelectContentTagHelper))]
     [InlineData(typeof(GovFormResponseTagHelper))]
@@ -271,12 +291,7 @@ public class GovAnalyticsTagHelperTests
                 $"JSON payload on {type.Name} is missing the expected property '{propertyName}'."
             );
 
-            var actualValueAsStr = propertyElement.ToString();
-            var expectedValueAsStr = expectedValue.ToString();
-            Assert.True(
-                actualValueAsStr == expectedValueAsStr,
-                $"JSON property '{propertyName}' mismatch on {type.Name}. Expected '{expectedValue}', but found '{actualValueAsStr}'."
-            );
+            AssertJsonValue(expectedValue, propertyElement, propertyName);
         }
 
         // verify govg4-* attributes were stripped
