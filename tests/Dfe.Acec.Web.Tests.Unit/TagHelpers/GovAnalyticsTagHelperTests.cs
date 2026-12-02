@@ -162,7 +162,7 @@ public class GovAnalyticsTagHelperTests
         return (expectedModel, inputAttributes, expectedPropertyMap);
     }
 
-    private void AssertJsonValue<T>(T expectedValue, JsonElement propertyElement, string propertyName)
+    private static void AssertJsonValue<T>(T expectedValue, JsonElement propertyElement, string propertyName)
     {
         switch (expectedValue)
         {
