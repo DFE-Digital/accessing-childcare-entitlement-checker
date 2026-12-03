@@ -335,7 +335,7 @@ public class PartnerController(JourneyState journeyState, IJourneySession journe
             return Url.ActionOrThrow(nameof(PartnerAge));
         }
 
-        if (journeyState.PartnerNationalityOptions.IsCitizenOfAnEuCountryEeaCountryOrSwitzerland())
+        if (!journeyState.PartnerNationalityOptions.Contains(NationalityOption.BritishOrIrishCitizen) && journeyState.PartnerNationalityOptions.IsCitizenOfAnEuCountryEeaCountryOrSwitzerland())
         {
             return Url.ActionOrThrow(nameof(PartnerSettledStatus));
         }
