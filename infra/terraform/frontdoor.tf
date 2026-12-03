@@ -109,6 +109,20 @@ resource "azurerm_cdn_frontdoor_origin" "frontdoor-shutter-origin" {
   enabled                        = true
 }
 
+# This is the same as the above `frontdoor-shutter-origin` but is added to the primary "web" origin group as a lower priority
+resource "azurerm_cdn_frontdoor_origin" "frontdoor-maintenance-origin" {
+  cdn_frontdoor_origin_group_id  = azurerm_cdn_frontdoor_origin_group.frontdoor-origin-group.id
+  certificate_name_check_enabled = false
+  host_name                      = azurerm_storage_account.shutter.primary_blob_host
+  http_port                      = 80
+  https_port                     = 443
+  origin_host_header             = azurerm_storage_account.shutter.primary_blob_host
+  priority                       = 1
+  weight                         = 1
+  name                           = "${local.prefix}-maintenance-fd-origin"
+  enabled                        = true
+}
+
 resource "azurerm_cdn_frontdoor_security_policy" "frontdoor-web-security-policy" {
   name                     = "${local.prefix}-web-fd-security-policy"
   cdn_frontdoor_profile_id = azurerm_cdn_frontdoor_profile.frontdoor-web-profile.id
