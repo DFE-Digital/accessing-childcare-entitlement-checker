@@ -30,9 +30,10 @@ resource "azurerm_cdn_frontdoor_origin_group" "frontdoor-origin-group" {
   }
 }
 
-resource "azapi_update_resource" "shutter_origin_group_auth" {
+# Update the origin group to enable authentication, so if necessary it can speak to the shutter setup
+resource "azapi_update_resource" "frontdoor_origin_group_auth" {
   type        = "Microsoft.Cdn/profiles/originGroups@2026-07-01"
-  resource_id = azurerm_cdn_frontdoor_origin_group.shutter-origin-group.id
+  resource_id = azurerm_cdn_frontdoor_origin_group.frontdoor-origin-group.id
 
   body = {
     properties = {
