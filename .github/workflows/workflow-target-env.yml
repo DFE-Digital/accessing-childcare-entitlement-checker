@@ -1,0 +1,105 @@
+name: Manual Deploy to Target Environment 
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to deploy to
+        type: choice
+        required: true
+        options:
+          - development
+          - test
+      run-tests:
+        description: Run E2E and a11y tests after deploying
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.environment }}
+  cancel-in-progress: false
+
+jobs:
+  build-dotnet:
+    name: Build Dotnet
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: read
+      security-events: write
+    uses: ./.github/workflows/build-dotnet.yml
+    with:
+      publish: true
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  inspect-code:
+    name: Inspect Code
+    permissions:
+      contents: read
+      security-events: write
+    uses: ./.github/workflows/inspect-code.yml
+        
+  build-infra:
+    name: Build Infrastructure
+    permissions:
+      contents: read
+      checks: write
+      actions: read
+    uses: ./.github/workflows/build-infra.yml
+    with:
+      infra-directory: infra
+      publish: true
+
+  build-shutter:
+    name: Build Shutter
+    permissions:
+      contents: read
+    uses: ./.github/workflows/build-shutter.yml
+    with:
+      publish: true
+
+  deploy:
+    name: Deploy ${{ inputs.environment }}
+    permissions:
+      id-token: write
+      contents: read
+      actions: read
+    needs: [build-dotnet, build-infra, build-shutter]
+    uses: ./.github/workflows/deploy-environment.yml
+    with:
+      environment: ${{ inputs.environment }}
+    secrets:
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      DEVELOPMENT_BASIC_AUTH_PASSWORD: ${{ secrets.DEVELOPMENT_BASIC_AUTH_PASSWORD }}
+
+  e2e-tests:
+    name: E2E Tests
+    if: inputs.run-tests
+    permissions:
+      contents: read
+      checks: write
+    needs: [deploy]
+    uses: ./.github/workflows/run-e2e-tests.yml
+    with:
+      SUT: ${{ needs.deploy.outputs.deploy_url }}
+      environment: ${{ inputs.environment }}
+    secrets:
+      DEVELOPMENT_BASIC_AUTH_PASSWORD: ${{ secrets.DEVELOPMENT_BASIC_AUTH_PASSWORD }}
+
+  a11y-tests:
+    name: A11y Tests
+    if: inputs.run-tests
+    permissions:
+      contents: read
+      checks: write
+    needs: [deploy]
+    uses: ./.github/workflows/run-a11y-tests.yml
+    with:
+      SUT: ${{ needs.deploy.outputs.deploy_url }}
+      environment: ${{ inputs.environment }}
+    secrets:
+      DEVELOPMENT_BASIC_AUTH_PASSWORD: ${{ secrets.DEVELOPMENT_BASIC_AUTH_PASSWORD }}
