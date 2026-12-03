@@ -53,7 +53,7 @@ public class LocationTests(IntegrationTestFixture factory) : IClassFixture<Integ
         {
             Children = hasChild
                 ? new Dictionary<string, Child> { { "child1", new Child("child1", "Child 1") } }
-                : new Dictionary<string, Child>()
+                : []
         });
 
         using var client = host.CreateClient();
