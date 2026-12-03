@@ -117,7 +117,7 @@ resource "azurerm_cdn_frontdoor_origin" "frontdoor-maintenance-origin" {
   http_port                      = 80
   https_port                     = 443
   origin_host_header             = azurerm_storage_account.shutter.primary_blob_host
-  priority                       = 1
+  priority                       = 2
   weight                         = 1
   name                           = "${local.prefix}-maintenance-fd-origin"
   enabled                        = true
