@@ -92,7 +92,7 @@ public class SessionExpiryTests(IntegrationTestFixture factory) : IClassFixture<
             "/cookies",
             "/throw",
             "/robots.txt",
-            "/{controller=Introduction}/{action=ChildName}/{id?}",
+            "/{controller=Home}/{action=Location}",
             "/where-do-you-live"
         };
 
