@@ -275,12 +275,11 @@ public class PartnerControllerTests : IDisposable
         _journeyState.NationalityOptions = [NationalityOption.CitizenOfADifferentCountry];
         _journeyState.PartnerNationalityOptions = [.. nationalityOptions];
 
-        _controller.Url.Action(Arg.Is<UrlActionContext>(x => x.Action == actionName))
-            .Returns("expectedBackLink");
+        _controller.Url.Action(Arg.Any<UrlActionContext>()).Returns(x => x.Arg<UrlActionContext>().Action);
 
         var result = Assert.IsType<ViewResult>(_controller.PartnerPaidWork());
 
-        Assert.Equal("expectedBackLink", result.Model<PartnerPaidWorkViewModel>().BackLink);
+        Assert.Equal(actionName, result.Model<PartnerPaidWorkViewModel>().BackLink);
     }
 
     [Fact]

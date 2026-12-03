@@ -423,11 +423,11 @@ public class UserControllerTests : IDisposable
     {
         _journeyState.NationalityOptions = [.. nationalityOptions];
 
-        _controller.Url.Action(Arg.Is<UrlActionContext>(x => x.Action == actionName)).Returns("expectedBackLink");
+        _controller.Url.Action(Arg.Any<UrlActionContext>()).Returns(x => x.Arg<UrlActionContext>().Action);
 
         var result = Assert.IsType<ViewResult>(_controller.PaidWork());
 
-        Assert.Equal("expectedBackLink", result.Model<PaidWorkViewModel>().BackLink);
+        Assert.Equal(actionName, result.Model<PaidWorkViewModel>().BackLink);
     }
 
     [Fact]
