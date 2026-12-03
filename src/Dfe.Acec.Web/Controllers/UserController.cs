@@ -403,7 +403,7 @@ public class UserController(JourneyState journeyState, IJourneySession journeySe
             return url;
         }
 
-        if (journeyState.NationalityOptions.IsCitizenOfAnEuCountryEeaCountryOrSwitzerland())
+        if (!journeyState.NationalityOptions.Contains(NationalityOption.BritishOrIrishCitizen) && journeyState.NationalityOptions.IsCitizenOfAnEuCountryEeaCountryOrSwitzerland())
         {
             return Url.ActionOrThrow(nameof(SettledStatus));
         }

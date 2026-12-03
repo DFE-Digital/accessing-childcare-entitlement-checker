@@ -265,6 +265,23 @@ public class PartnerControllerTests : IDisposable
         Assert.NotNull(result.Model<PartnerPaidWorkViewModel>());
     }
 
+    [Theory]
+    [InlineData(new[] { NationalityOption.BritishOrIrishCitizen }, nameof(PartnerController.PartnerNationality))]
+    [InlineData(new[] { NationalityOption.BritishOrIrishCitizen, NationalityOption.CitizenOfAnEuCountryEeaCountryOrSwitzerland }, nameof(PartnerController.PartnerNationality))]
+    [InlineData(new[] { NationalityOption.CitizenOfAnEuCountryEeaCountryOrSwitzerland }, nameof(PartnerController.PartnerSettledStatus))]
+    [InlineData(new[] { NationalityOption.CitizenOfADifferentCountry }, nameof(PartnerController.PartnerNationality))]
+    public void PartnerPaidWorkGetBackLinkReturnsCorrectAction(NationalityOption[] nationalityOptions, string actionName)
+    {
+        _journeyState.NationalityOptions = [NationalityOption.CitizenOfADifferentCountry];
+        _journeyState.PartnerNationalityOptions = [.. nationalityOptions];
+
+        _controller.Url.Action(Arg.Any<UrlActionContext>()).Returns(x => x.Arg<UrlActionContext>().Action);
+
+        var result = Assert.IsType<ViewResult>(_controller.PartnerPaidWork());
+
+        Assert.Equal(actionName, result.Model<PartnerPaidWorkViewModel>().BackLink);
+    }
+
     [Fact]
     public void PartnerPaidWorkPostUnreachableCoverage()
     {

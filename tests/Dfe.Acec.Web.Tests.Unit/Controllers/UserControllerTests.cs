@@ -414,6 +414,22 @@ public class UserControllerTests : IDisposable
         Assert.Null(result.Model<PaidWorkViewModel>().PaidWork);
     }
 
+    [Theory]
+    [InlineData(new[] { NationalityOption.BritishOrIrishCitizen }, nameof(UserController.Nationality))]
+    [InlineData(new[] { NationalityOption.BritishOrIrishCitizen, NationalityOption.CitizenOfAnEuCountryEeaCountryOrSwitzerland }, nameof(UserController.Nationality))]
+    [InlineData(new[] { NationalityOption.CitizenOfAnEuCountryEeaCountryOrSwitzerland }, nameof(UserController.SettledStatus))]
+    [InlineData(new[] { NationalityOption.CitizenOfADifferentCountry }, nameof(UserController.Nationality))]
+    public void PaidWorkGetBackLinkReturnsCorrectAction(NationalityOption[] nationalityOptions, string actionName)
+    {
+        _journeyState.NationalityOptions = [.. nationalityOptions];
+
+        _controller.Url.Action(Arg.Any<UrlActionContext>()).Returns(x => x.Arg<UrlActionContext>().Action);
+
+        var result = Assert.IsType<ViewResult>(_controller.PaidWork());
+
+        Assert.Equal(actionName, result.Model<PaidWorkViewModel>().BackLink);
+    }
+
     [Fact]
     public void PaidWorkPostUnreachableCoverage()
     {
