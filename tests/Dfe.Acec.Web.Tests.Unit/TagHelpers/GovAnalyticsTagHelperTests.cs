@@ -72,7 +72,7 @@ public class GovAnalyticsTagHelperTests
 
         var attributes = new TagHelperAttributeList
         {
-            { "govg4-select-content", null },
+            { "govg4-navigation", null },
             { "govg4-tool-name", "childcare_eligibility_checker" },
             { "govg4-section", "children details" }
         };
