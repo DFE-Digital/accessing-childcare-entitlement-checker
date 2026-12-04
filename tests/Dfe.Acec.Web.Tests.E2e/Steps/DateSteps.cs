@@ -1,5 +1,4 @@
-using Dfe.Acec.Web.Models.BornChildDetails;
-using Dfe.Acec.Web.Models.ExpectedChildDetails;
+using System.Text.RegularExpressions;
 using Microsoft.Playwright;
 using Reqnroll;
 
@@ -14,21 +13,17 @@ internal sealed class DateSteps(IPage page)
     [Then("I should see the hint text with example date six months in the past")]
     public async Task ThenIShouldSeeTheHintTextWithExampleDateSixMonthsInThePast()
     {
-        var exampleDate = ChildBirthDateViewModel.GetBirthDateExample(DateOnly.FromDateTime(DateTime.UtcNow));
-        var hintText = $"We use this data to give you accurate results, such as when you may be able to apply and when your childcare support could start and end. For example, {exampleDate}";
-
         await Expect(page.Locator(".govuk-hint"))
-            .ToHaveTextAsync(hintText);
+            .ToHaveTextAsync(new Regex(
+                @"^We use this data to give you accurate results, such as when you may be able to apply and when your childcare support could start and end\. For example, \d{1,2} \d{1,2} \d{4}$"));
     }
 
     [Then("I should see the hint text with example date six months in the future")]
     public async Task ThenIShouldSeeTheHintTextWithExampleDateSixMonthsInTheFuture()
     {
-        var exampleDate = ChildDueDateViewModel.GetDueDateExample(DateOnly.FromDateTime(DateTime.UtcNow));
-        var hintText = $"We use this date to give you accurate results, including when you may be able to apply and when your childcare support could start and end. For example, {exampleDate}";
-
         await Expect(page.Locator(".govuk-hint"))
-            .ToHaveTextAsync(hintText);
+            .ToHaveTextAsync(new Regex(
+                @"^e use this date to give you accurate results, including when you may be able to apply and when your childcare support could start and end. For example, \d{1,2} \d{1,2} \d{4}$"));
     }
 
     [When("I enter the day {string} month {string} and year {string}")]

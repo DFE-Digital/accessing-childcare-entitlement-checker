@@ -15,8 +15,4 @@
     <PackageReference Include="Microsoft.Testing.Extensions.CtrfReport" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\..\src\Dfe.Acec.Web\Dfe.Acec.Web.csproj" />
-  </ItemGroup>
-
 </Project>
