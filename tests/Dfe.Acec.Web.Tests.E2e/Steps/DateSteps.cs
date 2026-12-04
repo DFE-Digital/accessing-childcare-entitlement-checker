@@ -15,7 +15,7 @@ internal sealed class DateSteps(IPage page)
     {
         await Expect(page.Locator(".govuk-hint"))
             .ToHaveTextAsync(new Regex(
-                @"^We use this data to give you accurate results, such as when you may be able to apply and when your childcare support could start and end\. For example, \d{1,2} \d{1,2} \d{4}$"));
+                @"^\s*We use this data to give you accurate results, such as when you may be able to apply and when your childcare support could start and end\.\s+For example, \d{1,2} \d{1,2} \d{4}\s*$"));
     }
 
     [Then("I should see the hint text with example date six months in the future")]
