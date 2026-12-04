@@ -10,6 +10,8 @@ namespace Dfe.Acec.Web.Models.ExpectedChildDetails;
 [SuppressMessage("ReSharper", "PropertyCanBeMadeInitOnly.Global")]
 public class ChildDueDateViewModel : IValidatableObject
 {
+    private const int ExampleMonthsInFuture = 6;
+
     public ChildDueDateViewModel()
     {
         ChildId = string.Empty;
@@ -35,7 +37,7 @@ public class ChildDueDateViewModel : IValidatableObject
     [BindNever]
     public string ChildName { get; set; } = string.Empty;
 
-    [Display(Name = "What is this child's due date?", Description = "For example, 30 9 2026")]
+    [Display(Name = "What is this child's due date?")]
     [Required(ErrorMessage = "Enter this child's due date")]
     [DateInput(ErrorMessagePrefix = "The due date")]
     public DateOnly? ChildDueDate { get; set; }
@@ -50,5 +52,16 @@ public class ChildDueDateViewModel : IValidatableObject
         {
             yield return new ValidationResult(localizer["Enter a due date in the future"], [nameof(ChildDueDate)]);
         }
+    }
+
+    public static string GetDueDateExample(DateOnly today)
+    {
+        var target = today.AddMonths(ExampleMonthsInFuture);
+        var lastDayOfMonth = new DateOnly(
+            target.Year,
+            target.Month,
+            DateTime.DaysInMonth(target.Year, target.Month));
+
+        return $"{lastDayOfMonth.Day} {lastDayOfMonth.Month} {lastDayOfMonth.Year}";
     }
 }

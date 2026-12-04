@@ -1,11 +1,14 @@
 @using Dfe.Acec.Web.Models.ExpectedChildDetails
+@using Dfe.Acec.Web.Services
 @using Microsoft.AspNetCore.Mvc.Localization
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResources> Shared
 @inject IViewLocalizer Localizer
+@inject ITodayFactory TodayFactory
 @model ChildDueDateViewModel
 
 @{
     ViewData["Title"] = Localizer["What is this child's due date?"];
+    var dueDateExample = ChildDueDateViewModel.GetDueDateExample(TodayFactory.Today);
 }
 
 @section BeforeContent {
@@ -28,7 +31,7 @@
                         <p class="govuk-body">
                             @Localizer["We use this date to give you accurate results, including when you may be able to apply and when your childcare support could start and end."]
                         </p>
-                        @ViewData.ModelMetadata.Properties[nameof(Model.ChildDueDate)]!.Description
+                        @Localizer["For example, {0}", dueDateExample]
                     </govuk-date-input-hint>
 
                     <govuk-date-input-error-message />

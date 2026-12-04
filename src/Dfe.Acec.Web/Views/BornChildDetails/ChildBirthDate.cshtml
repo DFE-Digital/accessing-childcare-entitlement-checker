@@ -1,11 +1,14 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @using Dfe.Acec.Web.Models.BornChildDetails
+@using Dfe.Acec.Web.Services
 @inject Microsoft.Extensions.Localization.IStringLocalizer<SharedResources> Shared
 @inject IViewLocalizer Localizer
+@inject ITodayFactory TodayFactory
 @model ChildBirthDateViewModel
 
 @{
     ViewData["Title"] = Localizer["Title"];
+    var birthDateExample = ChildBirthDateViewModel.GetBirthDateExample(TodayFactory.Today);
 }
 
 @section BeforeContent {
@@ -28,7 +31,7 @@
                         <p class="govuk-body">
                             @Localizer["Details_Text"]
                         </p>
-                        @ViewData.ModelMetadata.Properties[nameof(Model.ChildBirthDate)]!.Description
+                        @Localizer["Example_Text", birthDateExample]
                     </govuk-date-input-hint>
 
                     <govuk-date-input-error-message />
