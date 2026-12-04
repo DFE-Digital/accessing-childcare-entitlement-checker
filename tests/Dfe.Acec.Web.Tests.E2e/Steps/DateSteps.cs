@@ -23,7 +23,7 @@ internal sealed class DateSteps(IPage page)
     {
         await Expect(page.Locator(".govuk-hint"))
             .ToHaveTextAsync(new Regex(
-                @"^We use this date to give you accurate results, including when you may be able to apply and when your childcare support could start and end. For example, \d{1,2} \d{1,2} \d{4}$"));
+                @"^\s*We use this date to give you accurate results, including when you may be able to apply and when your childcare support could start and end\.\s+For example, \d{1,2} \d{1,2} \d{4}\s*$"));
     }
 
     [When("I enter the day {string} month {string} and year {string}")]
