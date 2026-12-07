@@ -54,4 +54,22 @@ public class ChildDueDateViewModelTests
         Assert.Single(validationResults);
         Assert.Equal("Enter a due date in the future", validationResults[0].ErrorMessage);
     }
+
+    [Theory]
+    [InlineData(2026, 12, 2, "30 6 2027")]   // normal case, 30-day month
+    [InlineData(2026, 12, 31, "30 6 2027")]  // today is already a month end
+    [InlineData(2026, 3, 31, "30 9 2026")]   // month end to a shorter month end
+    [InlineData(2026, 8, 31, "28 2 2027")]   // Feb in a non-leap year (AddMonths clamps)
+    [InlineData(2027, 8, 31, "29 2 2028")]   // Feb in a leap year
+    [InlineData(2026, 7, 15, "31 1 2027")]   // 31-day month, crosses a year boundary
+    [InlineData(2026, 1, 1, "31 7 2026")]    // does not cross a year boundary
+    public void GetDueDateExampleReturnsLastDayOfMonthSixMonthsAhead(
+        int year, int month, int day, string expected)
+    {
+        var today = new DateOnly(year, month, day);
+
+        var example = ChildDueDateViewModel.GetDueDateExample(today);
+
+        Assert.Equal(expected, example);
+    }
 }
