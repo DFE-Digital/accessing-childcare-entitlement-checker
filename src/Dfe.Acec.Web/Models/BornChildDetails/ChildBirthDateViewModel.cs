@@ -10,6 +10,8 @@ namespace Dfe.Acec.Web.Models.BornChildDetails;
 [SuppressMessage("ReSharper", "PropertyCanBeMadeInitOnly.Global")]
 public class ChildBirthDateViewModel : IValidatableObject
 {
+    private const int ExampleMonthsInPast = 6;
+
     public ChildBirthDateViewModel()
     {
         ChildId = string.Empty;
@@ -35,7 +37,7 @@ public class ChildBirthDateViewModel : IValidatableObject
     [BindNever]
     public string ChildName { get; set; } = string.Empty;
 
-    [Display(Name = "What is {0}'s date of birth?", Description = "For example, 31 3 2022")]
+    [Display(Name = "What is {0}'s date of birth?")]
     [Required(ErrorMessage = "Enter this child's date of birth")]
     [DateInput(ErrorMessagePrefix = "The date of birth")]
     public DateOnly? ChildBirthDate { get; set; }
@@ -50,5 +52,16 @@ public class ChildBirthDateViewModel : IValidatableObject
         {
             yield return new ValidationResult(localizer["Enter a date of birth in the past"], [nameof(ChildBirthDate)]);
         }
+    }
+
+    public static string GetBirthDateExample(DateOnly today)
+    {
+        var target = today.AddMonths(-ExampleMonthsInPast);
+        var lastDayOfMonth = new DateOnly(
+            target.Year,
+            target.Month,
+            DateTime.DaysInMonth(target.Year, target.Month));
+
+        return $"{lastDayOfMonth.Day} {lastDayOfMonth.Month} {lastDayOfMonth.Year}";
     }
 }

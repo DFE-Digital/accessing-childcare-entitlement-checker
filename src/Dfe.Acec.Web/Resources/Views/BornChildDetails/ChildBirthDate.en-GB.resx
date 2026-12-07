@@ -30,4 +30,8 @@
   <data name="Details_Text" xml:space="preserve">
 	<value>We use this data to give you accurate results, such as when you may be able to apply and when your childcare support could start and end.</value>
   </data>
+  <data name="Example_Text" xml:space="preserve">
+    <value>For example, {0}</value>
+    <comment>For example, {0}</comment>
+  </data>
 </root>
