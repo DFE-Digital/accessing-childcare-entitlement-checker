@@ -66,6 +66,7 @@ jobs:
           RG="${PREFIX}rg-uks-cec-web"
           PROFILE="${PREFIX}-web-fd-profile"
           ORIGIN="${PREFIX}-web-fd-origin"
+          ORIGIN_GROUP="${PREFIX}-web-fd-origin-group"
 
           SUB_ID=$(az account show --query id -o tsv)
 
@@ -77,6 +78,7 @@ jobs:
                   --resource-group "$RG" \
                   --profile-name "$PROFILE" \
                   --origin-name "$ORIGIN" \
+                  --origin-group-name "$ORIGIN_GROUP" \
                   --enabled-state "Disabled"
 
               echo "Shutter mode successfully enabled."
@@ -89,6 +91,7 @@ jobs:
                   --resource-group "$RG" \
                   --profile-name "$PROFILE" \
                   --origin-name "$ORIGIN" \
+                  --origin-group-name "$ORIGIN_GROUP" \
                   --enabled-state "Enabled"
 
               echo "Normal operation successfully restored."
