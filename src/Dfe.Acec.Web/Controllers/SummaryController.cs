@@ -233,6 +233,7 @@ public partial class SummaryController(
 
     private string GetCheckChildDetailsBackLink(Child? child)
     {
+        throw Exception("hello")
         if (child?.BirthStatus == BirthStatus.Born)
         {
             return Url.ActionOrThrow(nameof(BornChildDetailsController.ChildSupport), BornChildDetailsController.Name, new { childId = child.ChildId });
