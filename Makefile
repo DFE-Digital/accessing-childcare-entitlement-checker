@@ -1,4 +1,5 @@
 .PHONY: \
+    setup \
 	build \
 	test \
 	test-e2e \
@@ -26,6 +27,16 @@
 SOLUTION := Dfe.Acec.slnx
 TEST_RESULTS := ./.test-results
 ANALYSIS_RESULTS := ./.analysis-results
+
+# ---------------------------------------------------------------------------
+# Setup
+# ---------------------------------------------------------------------------
+setup:
+	dotnet tool restore
+	dotnet husky install
+	cd docs && npm install
+	@command -v terraform >/dev/null 2>&1 || echo "⚠️  terraform not found — install via 'brew install terraform' (macOS) or 'winget install Hashicorp.Terraform' (Windows)"
+	@command -v terraform-docs >/dev/null 2>&1 || echo "⚠️  terraform-docs not found — install via 'brew install terraform-docs' (macOS) or 'winget install Terraform-docs.Terraform-docs' (Windows)"
 
 # ---------------------------------------------------------------------------
 # Build
