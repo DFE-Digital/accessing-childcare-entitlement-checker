@@ -1,0 +1,55 @@
+{
+  "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+  "tasks": [
+    {
+      "name": "dotnet-format-staged",
+      "group": "pre-commit",
+      "command": "dotnet",
+      "args": [ "format", "--include", "${staged}" ],
+      "include": [ "**/*.cs" ]
+    },
+    {
+      "name": "terraform-fmt-and-docs",
+      "group": "pre-commit",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "if (-not ($args -match '^infra/|\\.terraform-docs\\.yml$')) { exit 0 }; if (Get-Command terraform -ErrorAction SilentlyContinue) { terraform -chdir=infra/terraform-domains fmt -recursive; terraform -chdir=infra/terraform fmt -recursive; git add infra/terraform-domains infra/terraform }; if (Get-Command terraform-docs -ErrorAction SilentlyContinue) { terraform-docs -c .terraform-docs.yml --output-file ../../docs/content/reference/architecture/deployed-infrastructure.md --output-mode inject infra/terraform; git add docs/content/reference/architecture/deployed-infrastructure.md }",
+        "${staged}"
+      ],
+      "include": [ "infra/**/*.tf", "infra/**/*.tfvars", ".terraform-docs.yml" ]
+    },
+    {
+      "name": "block-local-secrets",
+      "group": "pre-commit",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "if ($args -match 'appsettings\\.Local\\.json$|\\.(pfx|pem|key)$') { Write-Error 'Blocked: Do not commit local settings or private keys.'; exit 1 }",
+        "${staged}"
+      ]
+    },
+    {
+      "name": "docs-build-check",
+      "group": "pre-push",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$base = (git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null); if (-not $base) { $base = 'origin/main' }; $changed = git diff --name-only \"${base}..HEAD\"; if ($changed -match '^docs/') { if (-not (Test-Path 'docs/node_modules')) { npm --prefix docs install }; npm --prefix docs run build; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }"
+      ]
+    },
+    {
+      "name": "test-affected-units",
+      "group": "pre-push",
+      "command": "pwsh",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$base = (git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null); if (-not $base) { $base = 'origin/main' }; dotnet affected --from $base --uncommitted none --exclude-discovery '(E2e|A11y|Integration)' --output-dir .artifacts/affected; if ($LASTEXITCODE -eq 166) { Write-Host 'No .NET projects affected - skipping unit tests.'; exit 0 }; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; dotnet test .artifacts/affected/affected.proj --nologo -v minimal"
+      ]
+    }
+  ]
+}
