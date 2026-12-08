@@ -216,7 +216,7 @@ jobs:
       run: |
         az storage blob upload-batch \
           --account-name "$SHUTTER_ACC" \
-          --destination "$web" \
+          --destination "\$web" \
           --source "extracted-content" \
           --auth-mode login \
           --overwrite true
