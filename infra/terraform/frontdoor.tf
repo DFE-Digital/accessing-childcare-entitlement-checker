@@ -82,24 +82,6 @@ resource "azurerm_cdn_frontdoor_route" "frontdoor-web-route" {
   link_to_default_domain = var.education_custom_domain == "" && var.service_custom_domain == ""
 }
 
-resource "azapi_update_resource" "frontdoor-origin-group-auth" {
-  type        = "Microsoft.Cdn/profiles/originGroups@2026-07-01"
-  resource_id = azurerm_cdn_frontdoor_origin_group.frontdoor-origin-group.id
-
-  body = {
-    properties = {
-      authentication = {
-        type                   = "UserAssignedIdentity"
-        scope                  = "https://storage.azure.com/.default"
-        tokenDestinationHeader = "Authorization" # checkov:skip=CKV_SECRET_6:Authorization is an HTTP header name, not a secret.
-        userAssignedIdentity = {
-          id = azurerm_user_assigned_identity.frontdoor_identity.id
-        }
-      }
-    }
-  }
-}
-
 resource "azurerm_cdn_frontdoor_security_policy" "frontdoor-web-security-policy" {
   name                     = "${local.prefix}-web-fd-security-policy"
   cdn_frontdoor_profile_id = azurerm_cdn_frontdoor_profile.frontdoor-web-profile.id
