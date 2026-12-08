@@ -26,7 +26,7 @@ resource "azurerm_storage_account" "shutter" {
 
 resource "azurerm_storage_account_static_website" "shutter_static_site" {
   storage_account_id = azurerm_storage_account.shutter.id
-  index_document = "index.html"
+  index_document     = "index.html"
   error_404_document = "index.html"
 }
 
