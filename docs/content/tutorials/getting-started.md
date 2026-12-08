@@ -103,7 +103,10 @@ Create an `appsettings.Local.json` file in both `tests/Dfe.Acec.Web.Tests.E2e/` 
   }
 }
 ```
-*(Be sure to replace `https://localhost:xxxx` with.   the actual URL your web application runs on!)*
+*(Be sure to replace `https://localhost:xxxx` with the actual URL your web application runs on!)*
+
+
+
 
 #### Running the E2E tests
 Make sure your web application is running locally. Then, run the E2E tests in a separate terminal window:
