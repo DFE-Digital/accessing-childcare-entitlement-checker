@@ -34,7 +34,11 @@ ANALYSIS_RESULTS := ./.analysis-results
 setup:
 	dotnet tool restore
 	dotnet husky install
-	cd docs && npm install
+	@if command -v npm >/dev/null 2>&1; then \
+    		cd docs && npm install; \
+    	else \
+    		echo "⚠️  npm not found — install Node.js via 'brew install node' (macOS) or 'winget install OpenJS.NodeJS.LTS' (Windows), then re-run 'make setup'"; \
+    	fi
 	@command -v terraform >/dev/null 2>&1 || echo "⚠️  terraform not found — install via 'brew install terraform' (macOS) or 'winget install Hashicorp.Terraform' (Windows)"
 	@command -v terraform-docs >/dev/null 2>&1 || echo "⚠️  terraform-docs not found — install via 'brew install terraform-docs' (macOS) or 'winget install Terraform-docs.Terraform-docs' (Windows)"
 
