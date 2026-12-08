@@ -48,7 +48,7 @@
       "args": [
         "-NoProfile",
         "-Command",
-        "$base = (git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null); if (-not $base) { $base = 'origin/main' }; dotnet affected --from $base --uncommitted none --filter 'Name~Tests.Unit' --output-dir .artifacts/affected; if ($LASTEXITCODE -eq 166) { Write-Host 'No unit test projects affected - skipping.'; exit 0 }; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; dotnet test --project .artifacts/affected/affected.proj"
+        "$base = (git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null); if (-not $base) { $base = 'origin/main' }; dotnet affected --from $base --uncommitted none --exclude-output '^(?!.*\\.Tests\\.Unit\\.csproj$).+$' --output-dir .artifacts/affected; if ($LASTEXITCODE -eq 166) { Write-Host 'No unit test projects affected - skipping.'; exit 0 }; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; dotnet test .artifacts/affected/affected.proj"
       ]
     }
   ]
