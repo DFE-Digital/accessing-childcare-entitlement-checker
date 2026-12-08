@@ -38,7 +38,7 @@
       "args": [
         "-NoProfile",
         "-Command",
-        "$base = (git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null); if (-not $base) { $base = 'origin/main' }; $changed = git diff --name-only \"${base}..HEAD\"; if ($changed -match '^docs/') { if (-not (Test-Path 'docs/node_modules')) { npm --prefix docs install }; npm --prefix docs run build; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }"
+        "$base = (git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null); if (-not $base) { $base = 'origin/main' }; $changed = git diff --name-only \"${base}..HEAD\"; if (-not ($changed -match '^docs/')) { exit 0 }; if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { $env:PATH = \"/opt/homebrew/bin:/usr/local/bin:$HOME/.nvm/current/bin:$HOME/.volta/bin:$env:PATH\" }; if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { Write-Host 'npm not found on PATH - skipping Eleventy docs build check.'; exit 0 }; if (-not (Test-Path 'docs/node_modules')) { npm --prefix docs install }; npm --prefix docs run build; if ($LASTEXITCODE -ne 0) { Write-Error 'Eleventy docs build failed. Fix broken links or frontmatter in docs/ before pushing.'; exit $LASTEXITCODE }"
       ]
     },
     {
