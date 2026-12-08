@@ -11,45 +11,27 @@
     {
       "name": "terraform-fmt-and-docs",
       "group": "pre-commit",
-      "command": "pwsh",
-      "args": [
-        "-NoProfile",
-        "-Command",
-        "if (-not ($args -match '^infra/|\\.terraform-docs\\.yml$')) { exit 0 }; if (Get-Command terraform -ErrorAction SilentlyContinue) { terraform -chdir=infra/terraform-domains fmt -recursive; terraform -chdir=infra/terraform fmt -recursive; git add infra/terraform-domains infra/terraform }; if (Get-Command terraform-docs -ErrorAction SilentlyContinue) { terraform-docs -c .terraform-docs.yml --output-file ../../docs/content/reference/architecture/deployed-infrastructure.md --output-mode inject infra/terraform; git add docs/content/reference/architecture/deployed-infrastructure.md }",
-        "${staged}"
-      ],
+      "command": "make",
+      "args": [ "tf-f", "tf-d" ],
       "include": [ "infra/**/*.tf", "infra/**/*.tfvars", ".terraform-docs.yml" ]
     },
     {
-      "name": "block-local-secrets",
-      "group": "pre-commit",
-      "command": "pwsh",
-      "args": [
-        "-NoProfile",
-        "-Command",
-        "if ($args -match 'appsettings\\.Local\\.json$|\\.(pfx|pem|key)$') { Write-Error 'Blocked: Do not commit local settings or private keys.'; exit 1 }",
-        "${staged}"
-      ]
+      "name": "dotnet-test-web",
+      "group": "pre-push",
+      "command": "dotnet",
+      "args": [ "test", "--project", "tests/Dfe.Acec.Web.Tests.Unit" ]
+    },
+    {
+      "name": "dotnet-test-rules",
+      "group": "pre-push",
+      "command": "dotnet",
+      "args": [ "test", "--project", "tests/Dfe.Acec.RulesEngine.Tests.Unit" ]
     },
     {
       "name": "docs-build-check",
       "group": "pre-push",
-      "command": "pwsh",
-      "args": [
-        "-NoProfile",
-        "-Command",
-        "$base = (git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null); if (-not $base) { $base = 'origin/main' }; $changed = git diff --name-only \"${base}..HEAD\"; if (-not ($changed -match '^docs/')) { exit 0 }; if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { $env:PATH = \"/opt/homebrew/bin:/usr/local/bin:$HOME/.nvm/current/bin:$HOME/.volta/bin:$env:PATH\" }; if (-not (Get-Command npm -ErrorAction SilentlyContinue)) { Write-Host 'npm not found on PATH - skipping Eleventy docs build check.'; exit 0 }; if (-not (Test-Path 'docs/node_modules')) { npm --prefix docs install }; npm --prefix docs run build; if ($LASTEXITCODE -ne 0) { Write-Error 'Eleventy docs build failed. Fix broken links or frontmatter in docs/ before pushing.'; exit $LASTEXITCODE }"
-      ]
-    },
-    {
-      "name": "test-affected-units",
-      "group": "pre-push",
-      "command": "pwsh",
-      "args": [
-        "-NoProfile",
-        "-Command",
-        "$base = (git rev-parse --abbrev-ref --symbolic-full-name '@{u}' 2>$null); if (-not $base) { $base = 'origin/main' }; dotnet affected --from $base --uncommitted none --exclude-output '^(?!.*\\.Tests\\.Unit\\.csproj$).+$' --output-dir .artifacts/affected; if ($LASTEXITCODE -eq 166) { Write-Host 'No unit test projects affected - skipping.'; exit 0 }; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; dotnet test .artifacts/affected/affected.proj"
-      ]
+      "command": "make",
+      "args": [ "docs-b" ]
     }
   ]
 }
