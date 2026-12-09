@@ -40,7 +40,7 @@ setup:
     		echo "⚠️  npm not found — install Node.js via 'brew install node' (macOS) or 'winget install OpenJS.NodeJS.LTS' (Windows), then re-run 'make setup'"; \
     	fi
 	@command -v terraform >/dev/null 2>&1 || echo "⚠️  terraform not found — install via 'brew install terraform' (macOS) or 'winget install Hashicorp.Terraform' (Windows)"
-	@command -v terraform-docs >/dev/null 2>&1 || echo '⚠️  terraform-docs v0.19.0 not found — install v0.19.0 from GitHub Releases or use the Dev Container. Apple Silicon curl: curl -fsSL "https://github.com/terraform-docs/terraform-docs/releases/download/v0.19.0/terraform-docs-v0.19.0-darwin-arm64.tar.gz" | sudo tar -xz -C /usr/local/bin terraform-docs'
+	@command -v terraform-docs >/dev/null 2>&1 || echo '⚠️  terraform-docs v0.20.0 not found — install v0.20.0 from GitHub Releases or use the Dev Container. Apple Silicon curl: curl -fsSL "https://github.com/terraform-docs/terraform-docs/releases/download/v0.20.0/terraform-docs-v0.20.0-darwin-arm64.tar.gz" | sudo tar -xz -C /usr/local/bin terraform-docs'
 # ---------------------------------------------------------------------------
 # Build
 # ---------------------------------------------------------------------------
