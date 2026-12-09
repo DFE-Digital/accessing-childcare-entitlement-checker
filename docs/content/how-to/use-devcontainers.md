@@ -14,12 +14,27 @@ Use the pre-configured Dev Container (development container) to run a fully isol
 
 Before launching the container, ensure the following software is installed on the host machine:
 
-- **Docker Desktop** (or Docker Engine on Linux)
+- **Colima (MacOs) / Podman(Windows) **
 - **Visual Studio Code**
 - **Dev Containers Extension** for VS Code (extension ID: `ms-vscode-remote.remote-containers`)
 
+**Note:** Docker Desktop requires licences that you may not have, Colima and Podman are free to use
+
+### Colima
+    ```bash
+    brew install colima docker
+    colima start --cpu 4 --memory 8
+    ```
+### Podman
+    ```
+    winget install RedHat.Podman
+    podman machine init
+    podman machine start
+    ```
+
 ## Open the repository in the container
 
+### VSCode
 To mount and run the workspace inside Docker:
 
 1. **Launch VS Code** and open the cloned repository folder.
@@ -29,6 +44,17 @@ To mount and run the workspace inside Docker:
    Dev Containers: Reopen in Container
    ```
 4. **Wait for the build to complete.** VS Code will download the base image, execute the `Dockerfile` instructions, and install local development tools. Once completed, the terminal inside VS Code will operate within the Linux container.
+
+### Rider
+1. **Connect Rider to your container runtime:**
+    - Open **Settings > Build, Execution, Deployment > Docker**.
+    - Click **`+`**, select **Colima** (or **Podman**), confirm Rider displays **Connection successful**, and click **Save**.
+2. **Open `.devcontainer/devcontainer.json`** in the editor (restart Rider once if you just configured the runtime).
+3. **Launch the container:**
+    - Click the blue **Dev Containers** cube icon in the left editor gutter (or right-click `devcontainer.json` in the Explorer) and select **Create Dev Container and Mount Sources…**.
+4. **Connect and run setup:**
+    - Wait for the image build to finish in the **Services** tool window, then click **Connect** when prompted.
+    - Once the container IDE window opens, open the built-in terminal and run `make setup` to activate local Git hooks.
 
 ## Rebuild the container after changes
 
