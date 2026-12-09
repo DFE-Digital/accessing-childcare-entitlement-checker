@@ -46,15 +46,24 @@ To mount and run the workspace inside Docker:
 4. **Wait for the build to complete.** VS Code will download the base image, execute the `Dockerfile` instructions, and install local development tools. Once completed, the terminal inside VS Code will operate within the Linux container.
 
 ### Rider
+1. Open Rider 
+2. **Remote Development**  -> **Dev Containers**
+3. dotnet + playwright container
+4. Wait for connection and build
+
+#### Troubleshooting:
 1. **Connect Rider to your container runtime:**
     - Open **Settings > Build, Execution, Deployment > Docker**.
     - Click **`+`**, select **Colima** (or **Podman**), confirm Rider displays **Connection successful**, and click **Save**.
 2. **Open `.devcontainer/devcontainer.json`** in the editor (restart Rider once if you just configured the runtime).
 3. **Launch the container:**
     - Click the blue **Dev Containers** cube icon in the left editor gutter (or right-click `devcontainer.json` in the Explorer) and select **Create Dev Container and Mount Sources…**.
+   OR
+    - Select "Create Dev Container and Mount Sources" from Search Everywhere menu (Shift & Shift)
 4. **Connect and run setup:**
     - Wait for the image build to finish in the **Services** tool window, then click **Connect** when prompted.
     - Once the container IDE window opens, open the built-in terminal and run `make setup` to activate local Git hooks.
+
 
 ## Rebuild the container after changes
 
