@@ -1,0 +1,37 @@
+{
+  "$schema": "https://alirezanet.github.io/Husky.Net/schema.json",
+  "tasks": [
+    {
+      "name": "dotnet-format-staged",
+      "group": "pre-commit",
+      "command": "dotnet",
+      "args": [ "format", "--include", "${staged}" ],
+      "include": [ "**/*.cs" ]
+    },
+    {
+      "name": "terraform-checks",
+      "group": "pre-commit",
+      "command": "make",
+      "args": [ "tf-f", "tf-d", "tf-v"],
+      "include": [ "infra/**/*.tf", "infra/**/*.tfvars", ".terraform-docs.yml" ]
+    },
+    {
+      "name": "dotnet-test-web",
+      "group": "pre-push",
+      "command": "dotnet",
+      "args": [ "test", "--project", "tests/Dfe.Acec.Web.Tests.Unit" ]
+    },
+    {
+      "name": "dotnet-test-rules",
+      "group": "pre-push",
+      "command": "dotnet",
+      "args": [ "test", "--project", "tests/Dfe.Acec.RulesEngine.Tests.Unit" ]
+    },
+    {
+      "name": "docs-build-check",
+      "group": "pre-push",
+      "command": "make",
+      "args": [ "docs-b" ]
+    }
+  ]
+}

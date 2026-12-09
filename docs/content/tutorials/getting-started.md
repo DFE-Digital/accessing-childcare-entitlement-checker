@@ -31,11 +31,15 @@ Let's get the repository set up and pull in the dependencies you need:
    ```bash
    dotnet tool restore
    ```
-3. **Trust HTTPS development certificates:** To avoid security and privacy warnings in your browser when running the application locally over HTTPS, run:
+3. (Optional) Enable pre-commit Git hooks: If you want automatic code formatting and checks to run before each commit, install the local Husky hooks:
+   ```bash
+    dotnet husky install
+   ```
+4. **Trust HTTPS development certificates:** To avoid security and privacy warnings in your browser when running the application locally over HTTPS, run:
    ```bash
    dotnet dev-certs https --trust
    ```
-4. **Install Playwright browsers:** We use Playwright to run end-to-end (E2E) and accessibility (A11y) tests, and it needs its own browser binaries to work. Let's compile the project first, then run the generated PowerShell script to install those browsers:
+5. **Install Playwright browsers:** We use Playwright to run end-to-end (E2E) and accessibility (A11y) tests, and it needs its own browser binaries to work. Let's compile the project first, then run the generated PowerShell script to install those browsers:
    
    *Using PowerShell:*
    ```powershell
