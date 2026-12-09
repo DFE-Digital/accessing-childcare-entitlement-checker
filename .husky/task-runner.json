@@ -9,10 +9,10 @@
       "include": [ "**/*.cs" ]
     },
     {
-      "name": "terraform-fmt-and-docs",
+      "name": "terraform-checks",
       "group": "pre-commit",
       "command": "make",
-      "args": [ "tf-f", "tf-d" ],
+      "args": [ "tf-f", "tf-d", "tf-v"],
       "include": [ "infra/**/*.tf", "infra/**/*.tfvars", ".terraform-docs.yml" ]
     },
     {
