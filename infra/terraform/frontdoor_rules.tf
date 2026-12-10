@@ -54,36 +54,3 @@ resource "azurerm_cdn_frontdoor_rule" "thanks_txt_rule" {
     }
   }
 }
-
-resource "azurerm_cdn_frontdoor_rule_set" "shutter_rules" {
-  name                     = "${var.environment_prefix}ShutterRules"
-  cdn_frontdoor_profile_id = azurerm_cdn_frontdoor_profile.frontdoor-web-profile.id
-}
-
-resource "azurerm_cdn_frontdoor_rule" "shutter_rewrite_rule" {
-  name                      = "shutterRewriteRule"
-  cdn_frontdoor_rule_set_id = azurerm_cdn_frontdoor_rule_set.shutter_rules.id
-  order                     = 1
-  behaviour_on_match        = "Continue"
-
-  conditions {
-    request_path {
-      operator   = "NotBeginsWith"
-      values     = ["assets/"]
-      transforms = ["Lowercase"]
-    }
-  }
-
-  actions {
-    url_rewrite {
-      source_pattern                  = "/"
-      destination_path                = "/index.html"
-      preserve_unmatched_path_enabled = false
-    }
-  }
-
-  depends_on = [
-    azurerm_cdn_frontdoor_origin_group.shutter-origin-group,
-    azurerm_cdn_frontdoor_origin.frontdoor-shutter-origin
-  ]
-}

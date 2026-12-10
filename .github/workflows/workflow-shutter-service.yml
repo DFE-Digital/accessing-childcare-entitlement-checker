@@ -1,5 +1,4 @@
 name: Shutter Service
-run-name: "${{ vars.SERVICE_SHUTTERED == 'true' && 'Shuttering' || 'Restoring' }} ${{ inputs.environment }}"
 
 on:
   workflow_dispatch:
@@ -66,40 +65,34 @@ jobs:
           PREFIX="${PROJECT_ID}${ENV_PREFIX}"
           RG="${PREFIX}rg-uks-cec-web"
           PROFILE="${PREFIX}-web-fd-profile"
-          ENDPOINT="${PREFIX}-web-fd-endpoint"
-          ROUTE="${PREFIX}-web-fd-route"
+          ORIGIN="${PREFIX}-web-fd-origin"
+          ORIGIN_GROUP="${PREFIX}-web-fd-origin-group"
 
           SUB_ID=$(az account show --query id -o tsv)
 
           if [ "$ACTION" = "shutter" ]; then
               echo "Enabling shutter mode for environment ${{ inputs.environment }} (prefix $ENV_PREFIX)..."
-              ORIGIN_GROUP="${PREFIX}-shutter-fd-origin-group"
-              RULE_SET_1="${ENV_PREFIX}SecurityRules"
-              RULE_SET_2="${ENV_PREFIX}ShutterRules"
-              ORIGIN_PATH="/shutter"
-              
-              az afd route update \
+
+              # Disable the app-service origin
+              az afd origin update \
                   --resource-group "$RG" \
                   --profile-name "$PROFILE" \
-                  --endpoint-name "$ENDPOINT" \
-                  --route-name "$ROUTE" \
-                  --origin-group "$ORIGIN_GROUP" \
-                  --formatted-rule-sets "[{id:/subscriptions/$SUB_ID/resourceGroups/$RG/providers/Microsoft.Cdn/profiles/$PROFILE/ruleSets/$RULE_SET_1},{id:/subscriptions/$SUB_ID/resourceGroups/$RG/providers/Microsoft.Cdn/profiles/$PROFILE/ruleSets/$RULE_SET_2}]" \
-                  --origin-path "$ORIGIN_PATH"
+                  --origin-name "$ORIGIN" \
+                  --origin-group-name "$ORIGIN_GROUP" \
+                  --enabled-state "Disabled"
+
               echo "Shutter mode successfully enabled."
 
           elif [ "$ACTION" = "restore" ]; then
               echo "Restoring normal operation for environment ${{ inputs.environment }} (prefix $ENV_PREFIX)..."
-              ORIGIN_GROUP="${PREFIX}-web-fd-origin-group"
-              RULE_SET_1="${ENV_PREFIX}SecurityRules"
-              
-              az afd route update \
+
+              # Enable the app-service origin
+              az afd origin update \
                   --resource-group "$RG" \
                   --profile-name "$PROFILE" \
-                  --endpoint-name "$ENDPOINT" \
-                  --route-name "$ROUTE" \
-                  --origin-group "$ORIGIN_GROUP" \
-                  --formatted-rule-sets "[{id:/subscriptions/$SUB_ID/resourceGroups/$RG/providers/Microsoft.Cdn/profiles/$PROFILE/ruleSets/$RULE_SET_1}]" \
-                  --remove origin_path
+                  --origin-name "$ORIGIN" \
+                  --origin-group-name "$ORIGIN_GROUP" \
+                  --enabled-state "Enabled"
+
               echo "Normal operation successfully restored."
           fi

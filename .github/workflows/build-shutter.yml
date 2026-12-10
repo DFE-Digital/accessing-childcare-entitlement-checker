@@ -29,7 +29,7 @@ jobs:
         if: inputs.publish
         run: |
           cd src/Dfe.Acec.Shutter
-          zip -r ../../shutter-content.zip index.html assets
+          zip -r ../../shutter-content.zip index.html health.html assets
 
       - name: Upload Shutter Content Artifact
         if: inputs.publish
