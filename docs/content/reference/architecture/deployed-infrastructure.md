@@ -22,7 +22,6 @@ This reference is generated automatically from the active Terraform configuratio
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azapi"></a> [azapi](#provider\_azapi) | 2.14.0 |
 | <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 5.15.0 |
 
 ## Modules
@@ -33,7 +32,6 @@ No modules.
 
 | Name | Type |
 |------|------|
-| [azapi_update_resource.shutter_origin_group_auth](https://registry.terraform.io/providers/Azure/azapi/2.14.0/docs/resources/update_resource) | resource |
 | [azurerm_application_insights.application-insights](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/application_insights) | resource |
 | [azurerm_application_insights_standard_web_test.web-app-test](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/application_insights_standard_web_test) | resource |
 | [azurerm_cdn_frontdoor_custom_domain.fd-custom-domain](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_custom_domain) | resource |
@@ -45,14 +43,11 @@ No modules.
 | [azurerm_cdn_frontdoor_origin.frontdoor-shutter-origin](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_origin) | resource |
 | [azurerm_cdn_frontdoor_origin.frontdoor-web-origin](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_origin) | resource |
 | [azurerm_cdn_frontdoor_origin_group.frontdoor-origin-group](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_origin_group) | resource |
-| [azurerm_cdn_frontdoor_origin_group.shutter-origin-group](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_origin_group) | resource |
 | [azurerm_cdn_frontdoor_profile.frontdoor-web-profile](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_profile) | resource |
 | [azurerm_cdn_frontdoor_route.frontdoor-web-route](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_route) | resource |
 | [azurerm_cdn_frontdoor_rule.security_txt_rule](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_rule) | resource |
-| [azurerm_cdn_frontdoor_rule.shutter_rewrite_rule](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_rule) | resource |
 | [azurerm_cdn_frontdoor_rule.thanks_txt_rule](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_rule) | resource |
 | [azurerm_cdn_frontdoor_rule_set.security_rules](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_rule_set) | resource |
-| [azurerm_cdn_frontdoor_rule_set.shutter_rules](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_rule_set) | resource |
 | [azurerm_cdn_frontdoor_security_policy.frontdoor-web-security-policy](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/cdn_frontdoor_security_policy) | resource |
 | [azurerm_consumption_budget_resource_group.load_test_rg_budget](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/consumption_budget_resource_group) | resource |
 | [azurerm_consumption_budget_resource_group.web_rg_budget](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/consumption_budget_resource_group) | resource |
@@ -88,7 +83,7 @@ No modules.
 | [azurerm_service_plan.web-app-service-plan](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/service_plan) | resource |
 | [azurerm_storage_account.log-archive](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/storage_account) | resource |
 | [azurerm_storage_account.shutter](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/storage_account) | resource |
-| [azurerm_storage_container.shutter_container](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/storage_container) | resource |
+| [azurerm_storage_account_static_website.shutter_static_site](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/storage_account_static_website) | resource |
 | [azurerm_storage_management_policy.log-archive-policy](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/storage_management_policy) | resource |
 | [azurerm_user_assigned_identity.app_identity](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/user_assigned_identity) | resource |
 | [azurerm_user_assigned_identity.frontdoor_identity](https://registry.terraform.io/providers/hashicorp/azurerm/5.15.0/docs/resources/user_assigned_identity) | resource |
