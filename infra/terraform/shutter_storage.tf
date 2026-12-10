@@ -24,11 +24,10 @@ resource "azurerm_storage_account" "shutter" {
   tags = local.common_tags
 }
 
-resource "azurerm_storage_container" "shutter_container" {
-  # checkov:skip=CKV2_AZURE_21: Logging is configured at the Front Door CDN and Diagnostic Settings level.
-  name                  = "shutter"
-  storage_account_id    = azurerm_storage_account.shutter.id
-  container_access_type = "private"
+resource "azurerm_storage_account_static_website" "shutter_static_site" {
+  storage_account_id = azurerm_storage_account.shutter.id
+  index_document     = "index.html"
+  error_404_document = "index.html"
 }
 
 resource "azurerm_role_assignment" "shutter_deploy_role" {
