@@ -15,7 +15,7 @@
         window.clarity(function(status) {
             if (status && status.sessionId) {
                 window.dataLayer = window.dataLayer || [];
-                // Note: because of how datalayer works, adding it once here, will mean it's in every payload (until its overwritten)
+                // Note: because of how datalayer works, adding it once herxe, will mean it's in every payload (until its overwritten)
                 window['dataLayer'] = window['dataLayer'] || [];
                 window['dataLayer'].push({
                     'clarity_session_id': status.sessionId
