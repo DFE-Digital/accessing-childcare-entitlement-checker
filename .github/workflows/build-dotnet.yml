@@ -16,6 +16,7 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   SOLUTION: Dfe.Acec.slnx
   WEB_APP: src/Dfe.Acec.Web/Dfe.Acec.Web.csproj
+  UNIT_TESTS: tests/Dfe.Acec.Web.Tests.Unit/Dfe.Acec.Web.Tests.Unit.csproj
   E2E_TESTS: tests/Dfe.Acec.Web.Tests.E2e/Dfe.Acec.Web.Tests.E2e.csproj
   A11Y_TESTS: tests/Dfe.Acec.Web.Tests.A11y/Dfe.Acec.Web.Tests.A11y.csproj
   CONFIGURATION: Release
@@ -111,7 +112,8 @@ jobs:
             --max-parallel-test-modules 3 \
             --coverlet \
             --coverlet-output-format opencover \
-            --coverlet-include "[Dfe.Acec.*]*"
+            --coverlet-include "[Dfe.Acec.*]*" \
+            --filter-not-trait "NightlyOnly=true"
 
       - name: Sonar End
         if: always()
@@ -152,6 +154,14 @@ jobs:
           dotnet publish ${{ env.WEB_APP }}
           -c ${{ env.CONFIGURATION }}
           -o web-app
+          --no-build
+
+      - name: Publish Unit Tests
+        if: inputs.publish
+        run: >
+          dotnet publish ${{ env.UNIT_TESTS }}
+          -c ${{ env.CONFIGURATION}}
+          -o unit-tests
           --no-build
 
       - name: Publish e2e Tests

@@ -79,6 +79,7 @@ jobs:
           set -euo pipefail
           gh run download ${{ steps.get-run.outputs.RUN_ID }} -n build-dotnet-metadata -D metadata-dir
           gh run download ${{ steps.get-run.outputs.RUN_ID }} -n web-app -D web-app-dir
+          gh run download ${{ steps.get-run-outputs.RUN_ID }} -n unit-tests -D unit-dir
           gh run download ${{ steps.get-run.outputs.RUN_ID }} -n e2e-tests -D e2e-dir
           gh run download ${{ steps.get-run.outputs.RUN_ID }} -n a11y-tests -D a11y-dir
 
@@ -94,6 +95,12 @@ jobs:
           name: web-app
           path: web-app-dir/*
 
+      - name: Re-upload unit-tests artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: unit-tests
+          path: unit-dir/*
+
       - name: Re-upload e2e-tests artifact
         uses: actions/upload-artifact@v7
         with:
@@ -105,6 +112,29 @@ jobs:
         with:
           name: a11y-tests
           path: a11y-dir/*
+
+  unit-tests:
+    name: Unit Tests (Nightly Only)
+    permissions:
+      contents: read
+      checks: write
+    needs: setup-environment
+    steps:
+      - name: Download Unit Tests
+        uses: actions/download-artifact@v8
+        with:
+          name: unit-tests
+          path: unit-tests
+
+      - name: Run Unit Tests
+        run: |
+          dotnet test \
+            --test-modules "unit-tests/Dfe.Acec.Web.Tests.Unit.dll" \
+            --max-parallel-test-modules 3 \
+            --coverlet \
+            --coverlet-output-format opencover \
+            --coverlet-include "[Dfe.Acec.*]*" \
+            --filter-trait "NightlyOnly=true"
 
   e2e-tests:
     name: E2E Tests
