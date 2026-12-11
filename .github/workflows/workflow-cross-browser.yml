@@ -115,6 +115,7 @@ jobs:
 
   unit-tests:
     name: Unit Tests (Nightly Only)
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       checks: write
