@@ -42,7 +42,7 @@ public class PartnerWorkStatusViewModelTests
 
         var validationResults = model.Validate(validationContext).ToList();
 
-        Assert.Single(validationResults);
-        Assert.Equal("Select how you would describe your partner's work status", validationResults[0].ErrorMessage);
+        var validationResult = Assert.Single(validationResults);
+        Assert.Equal("Select how you would describe your partner's work status", validationResult.ErrorMessage);
     }
 }
