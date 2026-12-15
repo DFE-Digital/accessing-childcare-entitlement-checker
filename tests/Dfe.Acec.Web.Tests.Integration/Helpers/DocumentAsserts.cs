@@ -154,15 +154,13 @@ public static class DocumentAsserts
             return false;
         }
 
-        AssertGtmTagCodeIsCorrect(gtmScript);
-        return true;
-    }
+        var gtmAnalyticsScript = scripts.FirstOrDefault(s => s.GetAttribute("src") == "/js/gov-analytics.js");
+        if (gtmAnalyticsScript == null)
+        {
+            return false;
+        }
 
-    [PublicAPI]
-    public static void AssertGtmTagCodeIsCorrect(IElement gtmScript)
-    {
-        // assert Listener for our tag helper 'data-govg4-event' attribute loaded (and cover any refactor mistakes)
-        Assert.Contains("src=\"~/js/gov-analytics.js\"", gtmScript.TextContent);
+        return true;
     }
 
     [PublicAPI]
