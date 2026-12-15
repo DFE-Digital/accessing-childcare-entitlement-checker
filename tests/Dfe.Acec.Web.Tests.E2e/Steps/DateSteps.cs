@@ -7,23 +7,28 @@ using static Microsoft.Playwright.Assertions;
 namespace Dfe.Acec.Web.Tests.E2e.Steps;
 
 [Binding]
-internal sealed class DateSteps(IPage page)
+internal sealed partial class DateSteps(IPage page)
 {
+    [GeneratedRegex(
+        @"^\s*We use this data to give you accurate results, such as when you may be able to apply and when your childcare support could start and end\.\s+For example, \d{1,2} \d{1,2} \d{4}\s*$")]
+    private static partial Regex PastHintTextRegex();
+
+    [GeneratedRegex(
+        @"^\s*We use this date to give you accurate results, including when you may be able to apply and when your childcare support could start and end\.\s+For example, \d{1,2} \d{1,2} \d{4}\s*$")]
+    private static partial Regex FutureHintTextRegex();
 
     [Then("I should see the hint text with example date six months in the past")]
     public async Task ThenIShouldSeeTheHintTextWithExampleDateSixMonthsInThePast()
     {
         await Expect(page.Locator(".govuk-hint"))
-            .ToHaveTextAsync(new Regex(
-                @"^\s*We use this data to give you accurate results, such as when you may be able to apply and when your childcare support could start and end\.\s+For example, \d{1,2} \d{1,2} \d{4}\s*$"));
+            .ToHaveTextAsync(PastHintTextRegex());
     }
 
     [Then("I should see the hint text with example date six months in the future")]
     public async Task ThenIShouldSeeTheHintTextWithExampleDateSixMonthsInTheFuture()
     {
         await Expect(page.Locator(".govuk-hint"))
-            .ToHaveTextAsync(new Regex(
-                @"^\s*We use this date to give you accurate results, including when you may be able to apply and when your childcare support could start and end\.\s+For example, \d{1,2} \d{1,2} \d{4}\s*$"));
+            .ToHaveTextAsync(FutureHintTextRegex());
     }
 
     [When("I enter the day {string} month {string} and year {string}")]
