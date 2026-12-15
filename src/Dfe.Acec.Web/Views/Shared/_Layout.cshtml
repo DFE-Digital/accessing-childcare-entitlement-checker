@@ -16,7 +16,7 @@
     var serviceUrl = Configuration["ServiceUrls:StartPage"];
     var googleTagManagerContainerId = Configuration["GoogleTagManager:ContainerId"];
     var cspNonce = ViewData[GovUkPageTemplateConstants.ViewDataKeys.CspNonce] as string ?? OptionsAccessor.Value.GetCspNonceForRequest?.Invoke(ViewContext.HttpContext);
-    var shouldLoadGoogleTagManager = true;//CookiePolicyService.HasConsented && !string.IsNullOrWhiteSpace(googleTagManagerContainerId);
+    var shouldLoadGoogleTagManager = CookiePolicyService.HasConsented && !string.IsNullOrWhiteSpace(googleTagManagerContainerId);
 }
 @section Head {
     @if (shouldLoadGoogleTagManager)
