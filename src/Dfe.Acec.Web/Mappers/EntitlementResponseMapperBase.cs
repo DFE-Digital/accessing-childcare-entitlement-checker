@@ -13,7 +13,7 @@ public class EntitlementResponseMapperBase(IStringLocalizerFactory stringLocaliz
            localizerBaseName,
            typeof(ResultsController).Assembly.GetName().Name!);
 
-    protected int GetSchemeOrder(SchemeCode schemeCode)
+    protected static int GetSchemeOrder(SchemeCode schemeCode)
     {
         return schemeCode switch
         {
@@ -41,7 +41,7 @@ public class EntitlementResponseMapperBase(IStringLocalizerFactory stringLocaliz
         };
     }
 
-    protected string GetSchemeUrl(SchemeCode schemeCode)
+    protected static string GetSchemeUrl(SchemeCode schemeCode)
     {
         return schemeCode switch
         {
