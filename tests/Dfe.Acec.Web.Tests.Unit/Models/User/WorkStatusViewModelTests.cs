@@ -42,7 +42,7 @@ public class WorkStatusViewModelTests
 
         var validationResults = model.Validate(validationContext).ToList();
 
-        Assert.Single(validationResults);
-        Assert.Equal("Select your work status", validationResults[0].ErrorMessage);
+        var validationResult = Assert.Single(validationResults);
+        Assert.Equal("Select your work status", validationResult.ErrorMessage);
     }
 }
