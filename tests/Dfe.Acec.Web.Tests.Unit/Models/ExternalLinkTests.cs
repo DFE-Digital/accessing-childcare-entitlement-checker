@@ -1,12 +1,24 @@
+using System.Diagnostics.CodeAnalysis;
 using Dfe.Acec.Web.Models;
 
 namespace Dfe.Acec.Web.Tests.Unit.Models;
 
-public class ExternalLinkTests
+public class ExternalLinkTests : IDisposable
 {
-    public static bool RunningInCI => Environment.GetEnvironmentVariable("CI") == "true";
+    private readonly HttpClient _client = new();
 
-    [Theory(Skip = "These tests are only run in CI to avoid over-hitting the external sites", SkipUnless = "RunningInCI")]
+    // This property is used by the [Theory(Skip)] below, but isn't counted as used
+    [SuppressMessage("ReSharper", "UnusedMember.Global")]
+    public static bool RunningInCi => Environment.GetEnvironmentVariable("CI") == "true";
+
+    public void Dispose()
+    {
+        _client.Dispose();
+
+        GC.SuppressFinalize(this);
+    }
+
+    [Theory(Skip = "These tests are only run in CI to avoid over-hitting the external sites", SkipUnless = "RunningInCi")]
     [Trait("NightlyOnly", "true")]
     [InlineData(ExternalLinks.CitizensAdviceImmigrationBenefits)]
     [InlineData(ExternalLinks.FeedbackForm)]
@@ -30,14 +42,13 @@ public class ExternalLinkTests
     [InlineData(ExternalLinks.GovUkUniversalCredit)]
     public async Task LinkReturnsSuccessfulStatusCode(string link)
     {
-        using var httpClient = new HttpClient();
         using var request = new HttpRequestMessage
         {
             Method = HttpMethod.Head,
             RequestUri = new Uri(link),
         };
 
-        var result = await httpClient.SendAsync(request, TestContext.Current.CancellationToken);
+        var result = await _client.SendAsync(request, TestContext.Current.CancellationToken);
 
         Assert.True(result.IsSuccessStatusCode);
     }
