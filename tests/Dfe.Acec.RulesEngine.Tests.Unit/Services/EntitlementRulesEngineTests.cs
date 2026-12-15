@@ -90,8 +90,8 @@ public class EntitlementRulesEngineTests
         var today = new DateOnly(2025, 1, 1);
         var result = engine.Evaluate(request, today);
 
-        Assert.Single(result.ChildResults);
-        Assert.Empty(result.ChildResults[0].Schemes);
+        var childResult = Assert.Single(result.ChildResults);
+        Assert.Empty(childResult.Schemes);
     }
 
     [Fact]
