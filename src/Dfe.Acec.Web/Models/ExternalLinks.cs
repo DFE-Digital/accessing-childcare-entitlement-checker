@@ -5,7 +5,8 @@ public static class ExternalLinks
     public const string CitizensAdviceImmigrationBenefits = "https://www.citizensadvice.org.uk/immigration/benefits-services-and-your-immigration-status/check-if-your-immigration-status-lets-you-get-benefits-and-help-with-housing/";
     public const string FeedbackForm = "https://dferesearch.fra1.qualtrics.com/jfe/form/SV_8eotBOVwAQbdP8y";
     public const string GovUk = "https://gov.uk/";
-    public const string GovUkAccessibilityStandards = "https://accessibility-statements.education.gov.uk/statement/51";
+    public const string GovUkRoot = "https://www.gov.uk/";
+    public const string GovUkAccessibilityStatement = "https://accessibility-statements.education.gov.uk/statement/51";
     public const string GovUkAdjustedNetIncome = "https://www.gov.uk/adjusted-net-income";
     public const string GovUkBreakfastClubs = "https://beststartinlife.gov.uk/childcare-early-years-education/breakfast-clubs-and-wraparound-childcare/";
     public const string GovUkCrownCopyright = "https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/";

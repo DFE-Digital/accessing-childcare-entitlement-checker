@@ -2,6 +2,7 @@ using System.Diagnostics;
 using Dfe.Acec.RulesEngine.Dtos.Responses;
 using Dfe.Acec.RulesEngine.Types;
 using Dfe.Acec.Web.Controllers;
+using Dfe.Acec.Web.Models;
 using Dfe.Acec.Web.Models.Results;
 using Microsoft.Extensions.Localization;
 
@@ -186,11 +187,12 @@ public class EntitlementResponseToResultsSummaryViewModelMapper(
     {
         return schemeCode switch
         {
-            SchemeCode.TaxFreeChildcare => "https://www.gov.uk/tax-free-childcare",
-            SchemeCode.FifteenHoursUniversal => "https://www.gov.uk/help-with-childcare-costs/free-childcare-and-education-for-3-to-4-year-olds",
-            SchemeCode.FifteenHoursForDisadvantagedChildren => "https://www.gov.uk/help-with-childcare-costs/free-childcare-2-year-olds-extra-support",
-            SchemeCode.UniversalCreditChildcare => "https://www.gov.uk/help-with-childcare-costs/universal-credit",
-            SchemeCode.ThirtyHoursForWorkingFamilies => "https://www.gov.uk/free-childcare-if-working",
+            SchemeCode.TaxFreeChildcare => ExternalLinks.GovUkTaxFreeChildcare,
+            SchemeCode.FifteenHoursUniversal => ExternalLinks.GovUkSchemeFreeChildcareThreeToFourYearOlds,
+            SchemeCode.FifteenHoursForDisadvantagedChildren => ExternalLinks.GovUkSchemeFreeChildcareTwoYearOlds,
+            SchemeCode.UniversalCreditChildcare => ExternalLinks.GovUkUniversalCredit,
+            SchemeCode.ThirtyHoursForWorkingFamilies => ExternalLinks.GovUkFreeChildcareIfWorking,
+
 
             _ => throw UnknownSchemeCode(schemeCode)
         };

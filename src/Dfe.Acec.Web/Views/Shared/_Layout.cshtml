@@ -45,13 +45,13 @@
 }
 
 @section GovUkHeader {
-    <govuk-header home-page-url="https://gov.uk/" />
+    <govuk-header home-page-url="@ExternalLinks.GovUk" />
     <govuk-service-navigation service-name="@serviceName" service-url="@serviceUrl" />
 
     <govuk-phase-banner class="govuk-width-container">
         <govuk-phase-banner-tag>Beta</govuk-phase-banner-tag>
         This is a new service. Help us improve it and
-        <a class="govuk-link" href="https://dferesearch.fra1.qualtrics.com/jfe/form/SV_8eotBOVwAQbdP8y" target="_blank" rel="noopener noreferrer">
+        <a class="govuk-link" href="@ExternalLinks.FeedbackForm" target="_blank" rel="noopener noreferrer">
             give your feedback (opens in new tab)
         </a>.
     </govuk-phase-banner>
@@ -76,7 +76,7 @@
                             @Shared["To help improve this service or report a problem,"]
                             <a class="govuk-footer__link"
                                target="_blank" rel="noopener noreferrer"
-                               href="https://dferesearch.fra1.qualtrics.com/jfe/form/SV_8eotBOVwAQbdP8y">
+                               href="@ExternalLinks.FeedbackForm">
                                 @Shared["fill in this short feedback form (opens in a new tab)"]
                             </a>.
                         </p>
@@ -90,12 +90,12 @@
                         <h2 class="govuk-visually-hidden">@Shared["Support links"]</h2>
                         <ul class="govuk-footer__inline-list">
                             <li class="govuk-footer__inline-list-item">
-                                <a class="govuk-footer__link" href="https://accessibility-statements.education.gov.uk/statement/51" target="_blank" rel="noopener noreferrer">
+                                <a class="govuk-footer__link" href="@ExternalLinks.GovUkAccessibilityStatement" target="_blank" rel="noopener noreferrer">
                                     @Shared["Accessibility"] <span class="govuk-visually-hidden">(opens in new tab)</span>
                                 </a>
                             </li>
                             <li class="govuk-footer__inline-list-item">
-                                <a class="govuk-footer__link" href="https://www.gov.uk/government/publications/privacy-information-members-of-the-public/privacy-information-members-of-the-public#using-your-data-when-you-use-our-websites">
+                                <a class="govuk-footer__link" href="@ExternalLinks.GovUkPrivacyInformation">
                                     @Shared["Privacy notice"]
                                 </a>
                             </li>
@@ -111,12 +111,12 @@
                         </svg>
                         <span class="govuk-footer__licence-description">
                             @Shared["All content is available under the"]
-                            <a class="govuk-footer__link" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" rel="license">
+                            <a class="govuk-footer__link" href="@ExternalLinks.GovUkOpenLicence" rel="license">
                                 @Shared["Open Government Licence v3.0"]</a>, @Shared["except where otherwise stated"]
                         </span>
                     </div>
                     <div class="govuk-footer__meta-item">
-                        <a class="govuk-footer__link govuk-footer__copyright-logo" href="https://www.nationalarchives.gov.uk/information-management/re-using-public-sector-information/uk-government-licensing-framework/crown-copyright/">
+                        <a class="govuk-footer__link govuk-footer__copyright-logo" href="@ExternalLinks.GovUkCrownCopyright">
                             @Shared["© Crown copyright"]
                         </a>
                     </div>

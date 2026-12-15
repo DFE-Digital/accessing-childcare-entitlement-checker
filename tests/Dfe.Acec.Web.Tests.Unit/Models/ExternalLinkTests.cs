@@ -11,7 +11,7 @@ public class ExternalLinkTests
     [InlineData(ExternalLinks.CitizensAdviceImmigrationBenefits)]
     [InlineData(ExternalLinks.FeedbackForm)]
     [InlineData(ExternalLinks.GovUk)]
-    [InlineData(ExternalLinks.GovUkAccessibilityStandards)]
+    [InlineData(ExternalLinks.GovUkAccessibilityStatement)]
     [InlineData(ExternalLinks.GovUkAdjustedNetIncome)]
     [InlineData(ExternalLinks.GovUkBreakfastClubs)]
     [InlineData(ExternalLinks.GovUkCrownCopyright)]
