@@ -3,8 +3,6 @@ using System.Diagnostics.CodeAnalysis;
 using Dfe.Acec.RulesEngine.Dtos.Responses;
 using Dfe.Acec.RulesEngine.Helpers;
 using Dfe.Acec.RulesEngine.Types;
-using Dfe.Acec.Web.Controllers;
-using Dfe.Acec.Web.Models;
 using Dfe.Acec.Web.Models.Results;
 using Microsoft.Extensions.Localization;
 
@@ -12,13 +10,10 @@ namespace Dfe.Acec.Web.Mappers;
 
 [SuppressMessage("Maintainability", "CA1502:Avoid excessive complexity", Justification = "Complexity in place before rules added. Code needs to be reviewed.")]
 public class EntitlementResponseToResultsDetailsViewModelMapper(
-    IStringLocalizerFactory stringLocalizerFactory)
+    IStringLocalizerFactory stringLocalizerFactory) : EntitlementResponseMapperBase(stringLocalizerFactory, "Views.Results.ResultsDetailed")
 {
     private const string UnknownSchemeCodeMessage = "Unknown scheme code";
     private const string StartsNowKey = "Starts_Now";
-    private readonly IStringLocalizer _localizer = stringLocalizerFactory.Create(
-            "Views.Results.ResultsDetailed",
-            typeof(ResultsController).Assembly.GetName().Name!);
 
     public ResultsDetailsViewModel Map(ChildResultDto child, bool householdHasAccessToPublicFunds)
     {
@@ -29,7 +24,6 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
             Sections = GetSections(child),
             HouseholdHasAccessToPublicFunds = householdHasAccessToPublicFunds,
         };
-
     }
 
     private List<SchemeSectionViewModel> GetSections(ChildResultDto child)
@@ -84,20 +78,6 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
         return sections;
     }
 
-    private static int GetSchemeOrder(SchemeCode schemeCode)
-    {
-        return schemeCode switch
-        {
-            SchemeCode.TaxFreeChildcare => 1,
-            SchemeCode.UniversalCreditChildcare => 2,
-            SchemeCode.ThirtyHoursForWorkingFamilies => 3,
-            SchemeCode.FifteenHoursForDisadvantagedChildren => 4,
-            SchemeCode.FifteenHoursUniversal => 5,
-
-            _ => 999
-        };
-    }
-
     private SchemeDetailsViewModel MapSchemeResult(
         SchemeResultDto schemeResult,
         ChildResultDto child)
@@ -114,34 +94,6 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
         };
     }
 
-    private string GetSchemeName(SchemeCode schemeCode)
-    {
-        return schemeCode switch
-        {
-            SchemeCode.TaxFreeChildcare => _localizer["TaxFreeChildcare_Name"],
-            SchemeCode.FifteenHoursUniversal => _localizer["FifteenHoursUniversal_Name"],
-            SchemeCode.FifteenHoursForDisadvantagedChildren => _localizer["FifteenHoursForDisadvantagedChildren_Name"],
-            SchemeCode.UniversalCreditChildcare => _localizer["UniversalCreditChildcare_Name"],
-            SchemeCode.ThirtyHoursForWorkingFamilies => _localizer["ThirtyHoursForWorkingFamilies_Name"],
-
-            _ => throw UnknownSchemeCode(schemeCode)
-        };
-    }
-
-    private static string GetSchemeUrl(SchemeCode schemeCode)
-    {
-        return schemeCode switch
-        {
-            SchemeCode.TaxFreeChildcare => ExternalLinks.GovUkTaxFreeChildcare,
-            SchemeCode.FifteenHoursUniversal => ExternalLinks.GovUkSchemeFreeChildcareThreeToFourYearOlds,
-            SchemeCode.FifteenHoursForDisadvantagedChildren => ExternalLinks.GovUkSchemeFreeChildcareTwoYearOlds,
-            SchemeCode.UniversalCreditChildcare => ExternalLinks.GovUkUniversalCredit,
-            SchemeCode.ThirtyHoursForWorkingFamilies => ExternalLinks.GovUkFreeChildcareIfWorking,
-
-            _ => throw UnknownSchemeCode(schemeCode)
-        };
-    }
-
     private string GetWhenToApply(SchemeResultDto schemeResult, ChildResultDto child)
     {
         return schemeResult.SchemeCode switch
@@ -149,14 +101,14 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
             SchemeCode.TaxFreeChildcare => GetTaxFreeChildcareWhenToApply(schemeResult, child),
 
             SchemeCode.UniversalCreditChildcare => child.IsBorn
-                ? _localizer["WhenToApply_Now"]
-                : _localizer["WhenToApply_WhenBorn"],
+                ? Localizer["WhenToApply_Now"]
+                : Localizer["WhenToApply_WhenBorn"],
 
-            SchemeCode.FifteenHoursUniversal => _localizer["WhenToApply_AskProviderOrCouncil"],
+            SchemeCode.FifteenHoursUniversal => Localizer["WhenToApply_AskProviderOrCouncil"],
 
             SchemeCode.FifteenHoursForDisadvantagedChildren => schemeResult.EligibleNow
-                ? _localizer["WhenToApply_Now"]
-                : _localizer[
+                ? Localizer["WhenToApply_Now"]
+                : Localizer[
                     "WhenToApply_FromDate",
                     schemeResult.ApplyFromDate
                     ?? throw new InvalidOperationException(
@@ -173,13 +125,13 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
     {
         return schemeResult.ApplyAndStartAffectedByParentalLeave switch
         {
-            ParentalLeaveParty.User => _localizer["WhenToApply_TaxFreeChildcare_UserParentalLeave"],
+            ParentalLeaveParty.User => Localizer["WhenToApply_TaxFreeChildcare_UserParentalLeave"],
 
-            ParentalLeaveParty.Partner => _localizer["WhenToApply_TaxFreeChildcare_PartnerParentalLeave"],
+            ParentalLeaveParty.Partner => Localizer["WhenToApply_TaxFreeChildcare_PartnerParentalLeave"],
 
-            ParentalLeaveParty.UserAndPartner => _localizer["WhenToApply_TaxFreeChildcare_UserAndPartnerParentalLeave"],
+            ParentalLeaveParty.UserAndPartner => Localizer["WhenToApply_TaxFreeChildcare_UserAndPartnerParentalLeave"],
 
-            null => child.IsBorn ? _localizer["WhenToApply_Now"] : _localizer["WhenToApply_WhenBorn"],
+            null => child.IsBorn ? Localizer["WhenToApply_Now"] : Localizer["WhenToApply_WhenBorn"],
 
             _ => throw InvalidParentalLeaveParty(
                 schemeResult.ApplyAndStartAffectedByParentalLeave,
@@ -191,11 +143,11 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
     {
         return schemeResult.ApplyAndStartAffectedByParentalLeave switch
         {
-            ParentalLeaveParty.User => _localizer["WhenToApply_ThirtyHours_UserParentalLeave"],
+            ParentalLeaveParty.User => Localizer["WhenToApply_ThirtyHours_UserParentalLeave"],
 
-            ParentalLeaveParty.Partner => _localizer["WhenToApply_ThirtyHours_PartnerParentalLeave"],
+            ParentalLeaveParty.Partner => Localizer["WhenToApply_ThirtyHours_PartnerParentalLeave"],
 
-            ParentalLeaveParty.UserAndPartner => _localizer["WhenToApply_ThirtyHours_UserAndPartnerParentalLeave"],
+            ParentalLeaveParty.UserAndPartner => Localizer["WhenToApply_ThirtyHours_UserAndPartnerParentalLeave"],
 
             null => GetStandardThirtyHoursWhenToApply(schemeResult, child),
 
@@ -209,7 +161,7 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
     {
         if (!child.IsBorn)
         {
-            return _localizer["WhenToApply_WhenTwentyThreeWeeksOld"];
+            return Localizer["WhenToApply_WhenTwentyThreeWeeksOld"];
         }
 
         var today = DateOnly.FromDateTime(DateTime.Today);
@@ -225,7 +177,7 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
 
         if (applyFrom <= today && useFrom > today)
         {
-            return _localizer["WhenToApply_ByDate", GetApplicationWindowEnd(useFrom)];
+            return Localizer["WhenToApply_ByDate", GetApplicationWindowEnd(useFrom)];
         }
 
         // Advance to the next relevant application window
@@ -239,16 +191,16 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
 
         if (today >= windowStart)
         {
-            return _localizer["WhenToApply_ByDate", windowEnd];
+            return Localizer["WhenToApply_ByDate", windowEnd];
         }
 
         // Child is less than 23 weeks old
         if (applyFrom >= today)
         {
-            return _localizer["WhenToApply_FromToDate", applyFrom, windowEnd];
+            return Localizer["WhenToApply_FromToDate", applyFrom, windowEnd];
         }
 
-        return _localizer["WhenToApply_FromToDate", windowStart, windowEnd];
+        return Localizer["WhenToApply_FromToDate", windowStart, windowEnd];
     }
 
     private static DateOnly GetApplicationWindowStart(DateOnly useFromDate)
@@ -277,7 +229,7 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
 
     private string GetStarts(SchemeResultDto schemeResult, ChildResultDto child)
     {
-        var startsNow = _localizer[StartsNowKey];
+        var startsNow = Localizer[StartsNowKey];
 
         return schemeResult.SchemeCode switch
         {
@@ -285,7 +237,7 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
 
             SchemeCode.UniversalCreditChildcare => child.IsBorn
                 ? startsNow
-                : _localizer["Starts_WhenReturnToWork"],
+                : Localizer["Starts_WhenReturnToWork"],
 
             SchemeCode.ThirtyHoursForWorkingFamilies => GetThirtyHoursStarts(schemeResult, child),
 
@@ -301,13 +253,13 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
     {
         return schemeResult.ApplyAndStartAffectedByParentalLeave switch
         {
-            ParentalLeaveParty.User => _localizer["Starts_TaxFreeChildcare_UserParentalLeave"],
+            ParentalLeaveParty.User => Localizer["Starts_TaxFreeChildcare_UserParentalLeave"],
 
-            ParentalLeaveParty.Partner => _localizer["Starts_TaxFreeChildcare_PartnerParentalLeave"],
+            ParentalLeaveParty.Partner => Localizer["Starts_TaxFreeChildcare_PartnerParentalLeave"],
 
-            ParentalLeaveParty.UserAndPartner => _localizer["Starts_TaxFreeChildcare_UserAndPartnerParentalLeave"],
+            ParentalLeaveParty.UserAndPartner => Localizer["Starts_TaxFreeChildcare_UserAndPartnerParentalLeave"],
 
-            null => child.IsBorn ? _localizer[StartsNowKey] : _localizer["Starts_WhenReturnToWork"],
+            null => child.IsBorn ? Localizer[StartsNowKey] : Localizer["Starts_WhenReturnToWork"],
 
             _ => throw InvalidParentalLeaveParty(
                 schemeResult.ApplyAndStartAffectedByParentalLeave,
@@ -319,11 +271,11 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
     {
         return schemeResult.ApplyAndStartAffectedByParentalLeave switch
         {
-            ParentalLeaveParty.User => _localizer["Starts_ThirtyHours_UserParentalLeave"],
+            ParentalLeaveParty.User => Localizer["Starts_ThirtyHours_UserParentalLeave"],
 
-            ParentalLeaveParty.Partner => _localizer["Starts_ThirtyHours_PartnerParentalLeave"],
+            ParentalLeaveParty.Partner => Localizer["Starts_ThirtyHours_PartnerParentalLeave"],
 
-            ParentalLeaveParty.UserAndPartner => _localizer["Starts_ThirtyHours_UserAndPartnerParentalLeave"],
+            ParentalLeaveParty.UserAndPartner => Localizer["Starts_ThirtyHours_UserAndPartnerParentalLeave"],
 
             null => GetStandardThirtyHoursStarts(schemeResult, child),
 
@@ -337,7 +289,7 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
     {
         if (!child.IsBorn)
         {
-            return _localizer["Starts_ThirtyHours_WhenChildTurnsNineMonths", child.ChildName];
+            return Localizer["Starts_ThirtyHours_WhenChildTurnsNineMonths", child.ChildName];
         }
 
         var today = DateOnly.FromDateTime(DateTime.Today);
@@ -351,7 +303,7 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
             useFrom = TermDateCalculator.GetNextTermStartDate(useFrom);
         }
 
-        return _localizer["Starts_FromDate", useFrom];
+        return Localizer["Starts_FromDate", useFrom];
     }
 
     private string GetFifteenHoursForDisadvantagedChildrenStarts(SchemeResultDto schemeResult)
@@ -364,27 +316,27 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
 
         if (schemeResult.EligibleNow && useFrom < today)
         {
-            return _localizer[StartsNowKey];
+            return Localizer[StartsNowKey];
         }
 
-        return _localizer["Starts_FromDate", useFrom];
+        return Localizer["Starts_FromDate", useFrom];
     }
 
     private string GetFifteenHoursUniversalStarts(SchemeResultDto schemeResult, ChildResultDto child)
     {
         if (!child.IsBorn)
         {
-            return _localizer["Starts_FifteenHoursUniversal_TermAfterTurnsThree", child.ChildName];
+            return Localizer["Starts_FifteenHoursUniversal_TermAfterTurnsThree", child.ChildName];
         }
 
         if (schemeResult.EligibleNow)
         {
-            return _localizer[StartsNowKey];
+            return Localizer[StartsNowKey];
         }
 
         if (schemeResult.EligibleInFuture)
         {
-            return _localizer["Starts_FifteenHoursUniversal_FromDate", child.ChildName, schemeResult.UseFromDate!.Value];
+            return Localizer["Starts_FifteenHoursUniversal_FromDate", child.ChildName, schemeResult.UseFromDate!.Value];
         }
 
         throw new InvalidOperationException("Unexpected eligibility state for Fifteen Hours Universal.");
@@ -396,11 +348,11 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
         {
             SchemeCode.TaxFreeChildcare => GetTaxFreeChildcareEnds(schemeResult, child),
 
-            SchemeCode.UniversalCreditChildcare => _localizer["Ends_UniversalCreditChildcare", child.ChildName],
+            SchemeCode.UniversalCreditChildcare => Localizer["Ends_UniversalCreditChildcare", child.ChildName],
 
-            SchemeCode.FifteenHoursUniversal => _localizer["Ends_FifteenHoursUniversal", child.ChildName],
+            SchemeCode.FifteenHoursUniversal => Localizer["Ends_FifteenHoursUniversal", child.ChildName],
 
-            SchemeCode.FifteenHoursForDisadvantagedChildren => _localizer["Ends_FifteenHoursForDisadvantagedChildren",
+            SchemeCode.FifteenHoursForDisadvantagedChildren => Localizer["Ends_FifteenHoursForDisadvantagedChildren",
                 child.ChildName],
 
             SchemeCode.ThirtyHoursForWorkingFamilies => GetThirtyHoursEnds(schemeResult, child),
@@ -413,13 +365,13 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
     {
         return schemeResult.EligibilityEndsWithParentalLeaveFor switch
         {
-            ParentalLeaveParty.User => _localizer["Ends_TaxFreeChildcare_UserParentalLeave"],
+            ParentalLeaveParty.User => Localizer["Ends_TaxFreeChildcare_UserParentalLeave"],
 
-            ParentalLeaveParty.Partner => _localizer["Ends_TaxFreeChildcare_PartnerParentalLeave"],
+            ParentalLeaveParty.Partner => Localizer["Ends_TaxFreeChildcare_PartnerParentalLeave"],
 
-            ParentalLeaveParty.UserAndPartner => _localizer["Ends_TaxFreeChildcare_UserAndPartnerParentalLeave"],
+            ParentalLeaveParty.UserAndPartner => Localizer["Ends_TaxFreeChildcare_UserAndPartnerParentalLeave"],
 
-            null => _localizer["Ends_TaxFreeChildcare", child.ChildName],
+            null => Localizer["Ends_TaxFreeChildcare", child.ChildName],
 
             _ => throw InvalidParentalLeaveParty(
                 schemeResult.EligibilityEndsWithParentalLeaveFor,
@@ -431,13 +383,13 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
     {
         return schemeResult.EligibilityEndsWithParentalLeaveFor switch
         {
-            ParentalLeaveParty.User => _localizer["Ends_ThirtyHours_UserParentalLeave"],
+            ParentalLeaveParty.User => Localizer["Ends_ThirtyHours_UserParentalLeave"],
 
-            ParentalLeaveParty.Partner => _localizer["Ends_ThirtyHours_PartnerParentalLeave"],
+            ParentalLeaveParty.Partner => Localizer["Ends_ThirtyHours_PartnerParentalLeave"],
 
-            ParentalLeaveParty.UserAndPartner => _localizer["Ends_ThirtyHours_UserAndPartnerParentalLeave"],
+            ParentalLeaveParty.UserAndPartner => Localizer["Ends_ThirtyHours_UserAndPartnerParentalLeave"],
 
-            null => _localizer["Ends_ThirtyHoursForWorkingFamilies", child.ChildName],
+            null => Localizer["Ends_ThirtyHoursForWorkingFamilies", child.ChildName],
 
             _ => throw InvalidParentalLeaveParty(
                 schemeResult.EligibilityEndsWithParentalLeaveFor,
@@ -494,11 +446,6 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
 
         return [.. compatibleSchemes.Where(eligibleSchemes.Contains)];
     }
-
-    private static ArgumentOutOfRangeException UnknownSchemeCode(SchemeCode schemeCode) =>
-        new(nameof(schemeCode),
-            schemeCode,
-            UnknownSchemeCodeMessage);
 
     private static UnreachableException InvalidParentalLeaveParty(ParentalLeaveParty? value, string context)
     {
