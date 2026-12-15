@@ -46,10 +46,9 @@ public class PartnerChildcareSupportViewModelTests
 
         var validationResults = model.Validate(validationContext).ToList();
 
-        Assert.Single(validationResults);
-        Assert.Equal("You may not select 'No, they do not get any of these' with other options", validationResults[0].ErrorMessage);
+        var validationResult = Assert.Single(validationResults);
+        Assert.Equal("You may not select 'No, they do not get any of these' with other options", validationResult.ErrorMessage);
     }
-
 
     [Fact]
     public void ValidateReturnsErrorWhenOptionsAreEmpty()
@@ -64,7 +63,7 @@ public class PartnerChildcareSupportViewModelTests
 
         var validationResults = model.Validate(validationContext).ToList();
 
-        Assert.Single(validationResults);
-        Assert.Equal("Select any of this childcare support your partner already gets, or select 'No, they do not get any of these'", validationResults[0].ErrorMessage);
+        var validationResult = Assert.Single(validationResults);
+        Assert.Equal("Select any of this childcare support your partner already gets, or select 'No, they do not get any of these'", validationResult.ErrorMessage);
     }
 }
