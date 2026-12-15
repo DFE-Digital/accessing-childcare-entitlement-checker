@@ -59,8 +59,8 @@ public class ChildBirthDateViewModelTests
 
         var validationResults = model.Validate(validationContext).ToList();
 
-        Assert.Single(validationResults);
-        Assert.Equal("TEST", validationResults[0].ErrorMessage);
+        var validationResult = Assert.Single(validationResults);
+        Assert.Equal("TEST", validationResult.ErrorMessage);
     }
 
     [Theory]
