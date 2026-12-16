@@ -104,10 +104,10 @@
                                 >
                                 <a class="govuk-link" href="@scheme.Url" target="_blank" rel="noopener noreferrer"
                                    govg4-type="link"
-                                   govg4-action=@($"{scheme.Name}-link")
+                                   govg4-action=@($"{scheme.Name.ToAnalyticsSafe()}-link")
                                    govg4-metric-name=@($"{scheme.SchemeCode}")
                                    govg4-metric-value=1
-                                   govg4-ui-text=@($"{@scheme.Name}")
+                                   govg4-ui-text=@($"{scheme.Name.ToAnalyticsSafe()}")
                                    govg4-section="scheme-summary-results"
                                    govg4-navigation
                                 >
