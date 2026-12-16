@@ -90,7 +90,7 @@ public abstract class GovTagHelperBase : TagHelper
 
         if (!Action.IsSnakeCase())
         {
-            throw new GovAnalyticInvalidParameterException("Analytics attribute 'govg4-action' must use snake case");
+            throw new GovAnalyticInvalidParameterException($"Analytics attribute 'govg4-action' must use snake case, instead it was: {Action}");
         }
 
         var hasMetricName = !string.IsNullOrWhiteSpace(MetricName);
