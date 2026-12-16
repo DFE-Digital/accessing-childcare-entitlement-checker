@@ -51,8 +51,8 @@ public class ChildDueDateViewModelTests
 
         var validationResults = model.Validate(validationContext).ToList();
 
-        Assert.Single(validationResults);
-        Assert.Equal("Enter a due date in the future", validationResults[0].ErrorMessage);
+        var validationResult = Assert.Single(validationResults);
+        Assert.Equal("Enter a due date in the future", validationResult.ErrorMessage);
     }
 
     [Theory]

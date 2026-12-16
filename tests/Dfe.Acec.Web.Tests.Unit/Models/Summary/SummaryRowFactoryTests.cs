@@ -237,11 +237,11 @@ public class SummaryRowFactoryTests
 
         _summaryRowFactory.AddParentalLeave(journeyState);
         var rows = _summaryRowFactory.ViewModels;
-        Assert.Single(rows);
-        Assert.Equal("Which child are you on leave for?", rows[0].Key);
-        Assert.Equal("Child One, Child Two", rows[0].Value);
-        Assert.Equal("ParentalLeave", rows[0].ChangeAction);
-        Assert.Equal("Test", rows[0].ChangeController);
+        var row = Assert.Single(rows);
+        Assert.Equal("Which child are you on leave for?", row.Key);
+        Assert.Equal("Child One, Child Two", row.Value);
+        Assert.Equal("ParentalLeave", row.ChangeAction);
+        Assert.Equal("Test", row.ChangeController);
     }
 
     [Fact]
@@ -310,11 +310,11 @@ public class SummaryRowFactoryTests
 
         _summaryRowFactory.AddPartnerParentalLeave(journeyState);
         var rows = _summaryRowFactory.ViewModels;
-        Assert.Single(rows);
-        Assert.Equal("Which child is your partner on leave for?", rows[0].Key);
-        Assert.Equal("Child One, Child Two", rows[0].Value);
-        Assert.Equal("PartnerParentalLeave", rows[0].ChangeAction);
-        Assert.Equal("Test", rows[0].ChangeController);
+        var row = Assert.Single(rows);
+        Assert.Equal("Which child is your partner on leave for?", row.Key);
+        Assert.Equal("Child One, Child Two", row.Value);
+        Assert.Equal("PartnerParentalLeave", row.ChangeAction);
+        Assert.Equal("Test", row.ChangeController);
     }
 
     [Fact]

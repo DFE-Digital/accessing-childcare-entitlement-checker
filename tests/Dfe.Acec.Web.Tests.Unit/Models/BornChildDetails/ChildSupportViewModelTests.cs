@@ -70,7 +70,7 @@ public class ChildSupportViewModelTests
 
         var validationResults = model.Validate(validationContext).ToList();
 
-        Assert.Single(validationResults);
-        Assert.Equal("Select any support this child gets, or select 'No, none of these apply'", validationResults[0].ErrorMessage);
+        var validationResult = Assert.Single(validationResults);
+        Assert.Equal("Select any support this child gets, or select 'No, none of these apply'", validationResult.ErrorMessage);
     }
 }

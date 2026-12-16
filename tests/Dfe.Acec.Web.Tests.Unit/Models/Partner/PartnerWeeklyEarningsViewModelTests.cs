@@ -48,8 +48,8 @@ public class PartnerWeeklyEarningsViewModelTests
 
         var validationResults = model.Validate(validationContext).ToList();
 
-        Assert.Single(validationResults);
-        Assert.Equal("Select if your partner earns £128 a week or more before tax", validationResults[0].ErrorMessage);
+        var validationResult = Assert.Single(validationResults);
+        Assert.Equal("Select if your partner earns £128 a week or more before tax", validationResult.ErrorMessage);
     }
 
     [Fact]

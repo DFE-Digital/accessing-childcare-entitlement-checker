@@ -47,11 +47,9 @@ public class EntitlementRulesEngineTests
         var today = new DateOnly(2025, 1, 1);
         var result = engine.Evaluate(request, today);
 
-        Assert.Single(result.ChildResults);
-        Assert.Single(result.ChildResults[0].Schemes);
-        Assert.Equal(
-            SchemeCode.UniversalCreditChildcare,
-            result.ChildResults[0].Schemes[0].SchemeCode);
+        var childResult = Assert.Single(result.ChildResults);
+        var scheme = Assert.Single(childResult.Schemes);
+        Assert.Equal(SchemeCode.UniversalCreditChildcare, scheme.SchemeCode);
     }
 
     [Fact]
@@ -92,8 +90,8 @@ public class EntitlementRulesEngineTests
         var today = new DateOnly(2025, 1, 1);
         var result = engine.Evaluate(request, today);
 
-        Assert.Single(result.ChildResults);
-        Assert.Empty(result.ChildResults[0].Schemes);
+        var childResult = Assert.Single(result.ChildResults);
+        Assert.Empty(childResult.Schemes);
     }
 
     [Fact]
