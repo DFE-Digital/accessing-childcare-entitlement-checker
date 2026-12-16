@@ -1,4 +1,5 @@
 using System.Net;
+using Dfe.Acec.Web.Models;
 using Dfe.Acec.Web.Tests.Integration.Fixtures;
 using Dfe.Acec.Web.Tests.Integration.Helpers;
 
@@ -17,6 +18,6 @@ public class ErrorTests(IntegrationTestFixture factory) : IClassFixture<Integrat
         var doc = await HtmlHelpers.ParseHtmlAsync(response.Content);
         doc.AssertNavigationBar()
             .AssertBetaBanner()
-            .AssertMainContainsLink("https://www.gov.uk/get-childcare");
+            .AssertMainContainsLink(ExternalLinks.GovUkGetChildcare);
     }
 }

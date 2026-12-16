@@ -2,6 +2,7 @@ using Dfe.Acec.RulesEngine.Dtos.Responses;
 using Dfe.Acec.RulesEngine.Helpers;
 using Dfe.Acec.RulesEngine.Types;
 using Dfe.Acec.Web.Mappers;
+using Dfe.Acec.Web.Models;
 using Microsoft.Extensions.Localization;
 using NSubstitute;
 
@@ -589,7 +590,7 @@ public class EntitlementResponseToResultsSummaryViewModelMapperTests
 
         var scheme = child.Schemes.Single(x => x.SchemeCode == SchemeCode.TaxFreeChildcare);
 
-        Assert.Equal("https://www.gov.uk/tax-free-childcare", scheme.Url);
+        Assert.Equal(ExternalLinks.GovUkTaxFreeChildcare, scheme.Url);
     }
 
     [Theory]

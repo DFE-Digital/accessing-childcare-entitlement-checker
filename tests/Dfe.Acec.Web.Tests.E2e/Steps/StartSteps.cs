@@ -1,3 +1,4 @@
+using Dfe.Acec.Web.Models;
 using Microsoft.Playwright;
 using Reqnroll;
 using static Microsoft.Playwright.Assertions;
@@ -44,7 +45,7 @@ internal sealed class StartSteps(IPage page)
         await Expect(link).ToBeVisibleAsync();
         await Expect(link).ToHaveAttributeAsync(
             "href",
-            "https://dferesearch.fra1.qualtrics.com/jfe/form/SV_8eotBOVwAQbdP8y"
+            ExternalLinks.FeedbackForm
         );
     }
 }

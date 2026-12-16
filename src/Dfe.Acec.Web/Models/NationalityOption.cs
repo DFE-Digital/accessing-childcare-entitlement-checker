@@ -9,7 +9,7 @@ public enum NationalityOption
     BritishOrIrishCitizen,
 
     [Display(Name = "Citizen of an EU country, EEA country or Switzerland", Description = "View the list of EU and EEA countries (opens in new tab)")]
-    [ExternalLink(To = "https://www.gov.uk/eu-eea", OpenInNewTab = true)]
+    [ExternalLink(To = ExternalLinks.GovUkEuEea, OpenInNewTab = true)]
     CitizenOfAnEuCountryEeaCountryOrSwitzerland,
 
     [Display(Name = "Citizen of a different country")]

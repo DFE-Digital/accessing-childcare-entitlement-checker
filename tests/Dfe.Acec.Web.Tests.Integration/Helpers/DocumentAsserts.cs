@@ -1,5 +1,6 @@
 using AngleSharp.Dom;
 using AngleSharp.Html.Dom;
+using Dfe.Acec.Web.Models;
 using JetBrains.Annotations;
 
 namespace Dfe.Acec.Web.Tests.Integration.Helpers;
@@ -102,7 +103,7 @@ public static class DocumentAsserts
         Assert.NotNull(serviceName);
 
         var href = serviceName.GetAttribute("href");
-        Assert.Equal("https://www.gov.uk/check-childcare-funding", href);
+        Assert.Equal(ExternalLinks.GovUkStartPage, href);
 
         return document;
     }
@@ -127,7 +128,7 @@ public static class DocumentAsserts
         Assert.NotNull(surveyLink);
 
         var href = surveyLink.GetAttribute("href");
-        const string expectedHref = "https://dferesearch.fra1.qualtrics.com/jfe/form/SV_8eotBOVwAQbdP8y";
+        const string expectedHref = ExternalLinks.FeedbackForm;
         Assert.Equal(expectedHref, href);
 
         Assert.Equal("_blank", surveyLink.GetAttribute("target"));

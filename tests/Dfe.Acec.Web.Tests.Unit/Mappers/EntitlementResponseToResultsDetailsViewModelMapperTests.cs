@@ -3,6 +3,7 @@ using Dfe.Acec.RulesEngine.Dtos.Responses;
 using Dfe.Acec.RulesEngine.Helpers;
 using Dfe.Acec.RulesEngine.Types;
 using Dfe.Acec.Web.Mappers;
+using Dfe.Acec.Web.Models;
 using Dfe.Acec.Web.Models.Results;
 using Microsoft.Extensions.Localization;
 using NSubstitute;
@@ -342,7 +343,7 @@ public class EntitlementResponseToResultsDetailsViewModelMapperTests
             .Schemes
             .Single();
 
-        Assert.Equal("https://www.gov.uk/help-with-childcare-costs/universal-credit", scheme.Url);
+        Assert.Equal(ExternalLinks.GovUkUniversalCredit, scheme.Url);
     }
 
     [Fact]

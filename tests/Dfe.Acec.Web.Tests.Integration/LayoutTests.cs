@@ -1,3 +1,4 @@
+using Dfe.Acec.Web.Models;
 using Dfe.Acec.Web.Tests.Integration.Fixtures;
 using Dfe.Acec.Web.Tests.Integration.Helpers;
 
@@ -29,9 +30,9 @@ public class LayoutTests(IntegrationTestFixture factory) : IClassFixture<Integra
         var getResponse = await getClient.SendAsync(request, TestContext.Current.CancellationToken);
         var document = await HtmlHelpers.ParseHtmlAsync(getResponse.Content);
         document
-            .AssertFooterContainsLink("https://accessibility-statements.education.gov.uk/statement/51") // accessibility statement
-            .AssertFooterContainsLink("https://www.gov.uk/government/publications/privacy-information-members-of-the-public/privacy-information-members-of-the-public#using-your-data-when-you-use-our-websites") // privacy notice
+            .AssertFooterContainsLink(ExternalLinks.GovUkAccessibilityStatement) // accessibility statement
+            .AssertFooterContainsLink(ExternalLinks.GovUkPrivacyInformation) // privacy notice
             .AssertFooterContainsLink("/cookies") // cookies
-            .AssertFooterContainsLink("https://dferesearch.fra1.qualtrics.com/jfe/form/SV_8eotBOVwAQbdP8y"); // feedback form
+            .AssertFooterContainsLink(ExternalLinks.FeedbackForm); // feedback form
     }
 }
