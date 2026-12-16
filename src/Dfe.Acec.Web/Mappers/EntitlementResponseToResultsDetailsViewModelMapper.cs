@@ -86,6 +86,7 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
         {
             SchemeCode = schemeResult.SchemeCode,
             Name = GetSchemeName(schemeResult.SchemeCode),
+            AnalyticsActionPrefix = GetSchemeAnalyticsName(schemeResult.SchemeCode),
             Url = GetSchemeUrl(schemeResult.SchemeCode),
             WhenToApply = GetWhenToApply(schemeResult, child),
             Starts = GetStarts(schemeResult, child),
@@ -93,6 +94,17 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
             CanBeUsedWith = GetCanBeUsedWith(schemeResult, child)
         };
     }
+
+    private static string GetSchemeAnalyticsName(SchemeCode schemeCode) => schemeCode switch
+    {
+        SchemeCode.TaxFreeChildcare => "tax_free_childcare",
+        SchemeCode.FifteenHoursUniversal => "fifteen_hours_universal",
+        SchemeCode.FifteenHoursForDisadvantagedChildren => "fifteen_hours_for_disadvantaged_children",
+        SchemeCode.UniversalCreditChildcare => "universal_credit_childcare",
+        SchemeCode.ThirtyHoursForWorkingFamilies => "thirty_hours_for_working_families",
+
+        _ => throw UnknownSchemeCode(schemeCode)
+    };
 
     private string GetWhenToApply(SchemeResultDto schemeResult, ChildResultDto child)
     {

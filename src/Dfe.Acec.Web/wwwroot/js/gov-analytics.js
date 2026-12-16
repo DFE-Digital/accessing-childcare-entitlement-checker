@@ -4,13 +4,11 @@ function pushGovModel(element, isImpression){
     // parse
     try {
         const attribute = element.getAttribute('data-govg4-event');
-        console.log("bob")
         if (!attribute) return;
 
         const payload = JSON.parse(attribute);
         if(!payload) return;
 
-        console.log(payload);
         // Impression events should ignore Click events
         if(isImpression && payload.event_name !== 'view_item_list') return;
         // Click events should ignore Impression events
@@ -33,7 +31,6 @@ function pushGovModel(element, isImpression){
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    console.log("Dom Loaded!")
     // Impressions listener
     document.querySelectorAll('[data-govg4-event]').forEach(function (element) {
         console.log("impression found!")

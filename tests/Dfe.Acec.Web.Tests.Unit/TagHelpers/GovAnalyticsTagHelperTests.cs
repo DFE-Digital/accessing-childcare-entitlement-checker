@@ -51,7 +51,7 @@ public class GovAnalyticsTagHelperTests
         var (context, output) = CreateTagHelperContextAndOutput("button", attributes);
 
         // Act
-        var exception = await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticsMissingParamaterException>(() => tagHelper.ProcessAsync(context, output));
+        var exception = await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticsMissingParameterException>(() => tagHelper.ProcessAsync(context, output));
 
         // Assert (the keywords)
         Assert.Contains("requires", exception.Message);
@@ -80,7 +80,7 @@ public class GovAnalyticsTagHelperTests
         var (context, output) = CreateTagHelperContextAndOutput("button", attributes);
 
         // Act
-        var exception = await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticsMissingParamaterException>(() => tagHelper.ProcessAsync(context, output));
+        var exception = await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticsMissingParameterException>(() => tagHelper.ProcessAsync(context, output));
 
         // Assert (the keywords)
         Assert.Contains("requires", exception.Message);
