@@ -33,7 +33,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Impressions listener
     document.querySelectorAll('[data-govg4-event]').forEach(function (element) {
-        console.log("impression found!")
         pushGovModel(element, true);
     });
 
@@ -41,7 +40,6 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('click', function (event) {
         const element = event.target.closest('[data-govg4-event]');
         if (!element) return;
-        console.log("Element Clicked!")
         pushGovModel(element, false);
 
     });

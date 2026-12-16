@@ -88,7 +88,7 @@ public abstract class GovTagHelperBase : TagHelper
                 "Analytics attribute requires 'govg4-action' and 'govg4-ui-text'");
         }
 
-        if (Action.Contains(' ') || !Action.Equals(Action, StringComparison.InvariantCultureIgnoreCase))
+        if (!Action.IsSnakeCase())
         {
             throw new GovAnalyticInvalidParameterException("Analytics attribute 'govg4-action' must use snake case");
         }
