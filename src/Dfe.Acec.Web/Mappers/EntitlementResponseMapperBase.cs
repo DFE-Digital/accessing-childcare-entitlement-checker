@@ -13,9 +13,8 @@ public class EntitlementResponseMapperBase(IStringLocalizerFactory stringLocaliz
            localizerBaseName,
            typeof(ResultsController).Assembly.GetName().Name!);
 
-    protected static int GetSchemeOrder(SchemeCode schemeCode)
-    {
-        return schemeCode switch
+    protected static int GetSchemeOrder(SchemeCode schemeCode) =>
+        schemeCode switch
         {
             SchemeCode.TaxFreeChildcare => 1,
             SchemeCode.UniversalCreditChildcare => 2,
@@ -23,13 +22,11 @@ public class EntitlementResponseMapperBase(IStringLocalizerFactory stringLocaliz
             SchemeCode.FifteenHoursForDisadvantagedChildren => 4,
             SchemeCode.FifteenHoursUniversal => 5,
 
-            _ => 999
+            _ => int.MaxValue
         };
-    }
 
-    protected string GetSchemeName(SchemeCode schemeCode)
-    {
-        return schemeCode switch
+    protected string GetSchemeName(SchemeCode schemeCode) =>
+        schemeCode switch
         {
             SchemeCode.TaxFreeChildcare => Localizer["TaxFreeChildcare_Name"],
             SchemeCode.FifteenHoursUniversal => Localizer["FifteenHoursUniversal_Name"],
@@ -39,11 +36,9 @@ public class EntitlementResponseMapperBase(IStringLocalizerFactory stringLocaliz
 
             _ => throw UnknownSchemeCode(schemeCode)
         };
-    }
 
-    protected static string GetSchemeUrl(SchemeCode schemeCode)
-    {
-        return schemeCode switch
+    protected static string GetSchemeUrl(SchemeCode schemeCode) =>
+        schemeCode switch
         {
             SchemeCode.TaxFreeChildcare => ExternalLinks.GovUkTaxFreeChildcare,
             SchemeCode.FifteenHoursUniversal => ExternalLinks.GovUkSchemeFreeChildcareThreeToFourYearOlds,
@@ -54,11 +49,9 @@ public class EntitlementResponseMapperBase(IStringLocalizerFactory stringLocaliz
 
             _ => throw UnknownSchemeCode(schemeCode)
         };
-    }
 
-    protected string GetSchemeDescription(SchemeCode schemeCode)
-    {
-        return schemeCode switch
+    protected string GetSchemeDescription(SchemeCode schemeCode) =>
+        schemeCode switch
         {
             SchemeCode.TaxFreeChildcare => Localizer["TaxFreeChildcare_Description"],
             SchemeCode.FifteenHoursUniversal => Localizer["FifteenHoursUniversal_Description"],
@@ -68,7 +61,7 @@ public class EntitlementResponseMapperBase(IStringLocalizerFactory stringLocaliz
 
             _ => throw UnknownSchemeCode(schemeCode)
         };
-    }
+
     private static ArgumentOutOfRangeException UnknownSchemeCode(SchemeCode schemeCode) =>
         new(
             nameof(schemeCode),
