@@ -109,7 +109,7 @@ public class GovAnalyticsTagHelperTests
         switch (expectedModel)
         {
             case GovSelectContentTagHelper select:
-                select.Action = "Add";
+                select.Action = "add_child";
                 select.Type = "button";
                 expectedEventName = "select_content";
                 markerAttributeName = "govg4-select-content";
