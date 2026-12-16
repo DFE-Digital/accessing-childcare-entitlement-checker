@@ -95,17 +95,6 @@ public class EntitlementResponseToResultsDetailsViewModelMapper(
         };
     }
 
-    private static string GetSchemeAnalyticsName(SchemeCode schemeCode) => schemeCode switch
-    {
-        SchemeCode.TaxFreeChildcare => "tax_free_childcare",
-        SchemeCode.FifteenHoursUniversal => "fifteen_hours_universal",
-        SchemeCode.FifteenHoursForDisadvantagedChildren => "fifteen_hours_for_disadvantaged_children",
-        SchemeCode.UniversalCreditChildcare => "universal_credit_childcare",
-        SchemeCode.ThirtyHoursForWorkingFamilies => "thirty_hours_for_working_families",
-
-        _ => throw UnknownSchemeCode(schemeCode)
-    };
-
     private string GetWhenToApply(SchemeResultDto schemeResult, ChildResultDto child)
     {
         return schemeResult.SchemeCode switch
