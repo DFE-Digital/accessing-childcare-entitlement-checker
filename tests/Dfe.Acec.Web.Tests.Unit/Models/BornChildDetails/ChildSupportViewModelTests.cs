@@ -52,8 +52,8 @@ public class ChildSupportViewModelTests
 
         var validationResults = model.Validate(validationContext).ToList();
 
-        Assert.Single(validationResults);
-        Assert.Equal("You may not select 'No, none of these apply' with other options", validationResults[0].ErrorMessage);
+        var validationResult = Assert.Single(validationResults);
+        Assert.Equal("You may not select 'No, none of these apply' with other options", validationResult.ErrorMessage);
     }
 
     [Fact]
