@@ -25,7 +25,7 @@
       "name": "dotnet-test-web-integration",
       "group": "pre-push",
       "command": "dotnet",
-      "args": [ "test", "--project", "Dfe.Acec.Web.Tests.Integration" ],
+      "args": [ "test", "--project", "tests/Dfe.Acec.Web.Tests.Integration" ],
     },
     {
       "name": "dotnet-test-rules",
