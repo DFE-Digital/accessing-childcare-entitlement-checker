@@ -323,4 +323,66 @@ public class GovAnalyticsTagHelperTests
             await concrete.ProcessAsync(context, output));
     }
 
+    [Theory]
+    [InlineData(typeof(GovSelectContentTagHelper))]
+    [InlineData(typeof(GovImpressionTagHelper))]
+    [InlineData(typeof(GovNavigationTagHelper))]
+    public async Task TagHelperSerializesThrowsParameterExceptionWhenMetricValueWithoutName(Type type)
+    {
+        // Arrange
+        var (concrete, inputAttributes, expectedPropertyMap) = GetExpectedAttributes(type);
+        concrete.MetricName = "";
+        concrete.MetricValue = 1;
+        var (context, output) = CreateTagHelperContextAndOutput("button", inputAttributes);
+
+        // Act
+        await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticsMissingParameterException>(async () =>
+            await concrete.ProcessAsync(context, output));
+    }
+
+    [Theory]
+    [InlineData(typeof(GovSelectContentTagHelper))]
+    [InlineData(typeof(GovImpressionTagHelper))]
+    [InlineData(typeof(GovNavigationTagHelper))]
+    public async Task TagHelperSerializesThrowsParameterExceptionWhenMetricNameWithoutValue(Type type)
+    {
+        // Arrange
+        var (concrete, inputAttributes, expectedPropertyMap) = GetExpectedAttributes(type);
+        concrete.MetricName = "Bobs";
+        concrete.MetricValue = null;
+        var (context, output) = CreateTagHelperContextAndOutput("button", inputAttributes);
+
+        // Act
+        await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticsMissingParameterException>(async () =>
+            await concrete.ProcessAsync(context, output));
+    }
+
+    [Theory]
+    [InlineData(typeof(GovSelectContentTagHelper))]
+    [InlineData(typeof(GovImpressionTagHelper))]
+    [InlineData(typeof(GovNavigationTagHelper))]
+    public async Task TagHelperSerializesThrowsParameterExceptionWhenGeneratedUiNameContainsHtml(Type type)
+    {
+        // Arrange
+        var (concrete, inputAttributes, _) = GetExpectedAttributes(type);
+        concrete.UiText = "";
+
+        var context = new TagHelperContext(
+            tagName: "button",
+            allAttributes: inputAttributes,
+            items: new Dictionary<object, object>(),
+            uniqueId: "test-id");
+
+        var childContent = new DefaultTagHelperContent();
+        childContent.SetHtmlContent("<h1><span>Bob</span></h1>");
+
+        var output = new TagHelperOutput(
+            "button",
+            inputAttributes,
+            (useCachedResult, encoder) => Task.FromResult<TagHelperContent>(childContent));
+
+        // Act & Assert
+        await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticsMissingParameterException>(() =>
+            concrete.ProcessAsync(context, output));
+    }
 }
