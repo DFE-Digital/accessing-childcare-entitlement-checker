@@ -379,7 +379,7 @@ public class GovAnalyticsTagHelperTests
         var output = new TagHelperOutput(
             "button",
             inputAttributes,
-            (useCachedResult, encoder) => Task.FromResult<TagHelperContent>(childContent));
+            (_, _) => Task.FromResult<TagHelperContent>(childContent));
 
         // Act & Assert
         await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticsMissingParameterException>(() =>
