@@ -279,7 +279,7 @@ public class GovAnalyticsTagHelperTests
     public async Task TagHelperSerializesThrowsInvalidExceptionWhenActionNotSnakeCase(Type type)
     {
         // Arrange
-        var (concrete, inputAttributes, expectedPropertyMap) = GetExpectedAttributes(type);
+        var (concrete, inputAttributes, _) = GetExpectedAttributes(type);
         inputAttributes.SetAttribute("govg4-action", "NOTSNAKECASE");
         concrete.Action = "NOTSNAKECASE";
         var (context, output) = CreateTagHelperContextAndOutput("button", inputAttributes);
@@ -296,7 +296,7 @@ public class GovAnalyticsTagHelperTests
     public async Task TagHelperSerializesThrowsParameterExceptionWhenActionIsEmpty(Type type)
     {
         // Arrange
-        var (concrete, inputAttributes, expectedPropertyMap) = GetExpectedAttributes(type);
+        var (concrete, inputAttributes, _) = GetExpectedAttributes(type);
         inputAttributes.SetAttribute("govg4-action", "");
         concrete.Action = "";
         var (context, output) = CreateTagHelperContextAndOutput("button", inputAttributes);
@@ -313,7 +313,7 @@ public class GovAnalyticsTagHelperTests
     public async Task TagHelperSerializesThrowsParameterExceptionWhenSectionIsEmpty(Type type)
     {
         // Arrange
-        var (concrete, inputAttributes, expectedPropertyMap) = GetExpectedAttributes(type);
+        var (concrete, inputAttributes, _) = GetExpectedAttributes(type);
         inputAttributes.SetAttribute("govg4-action", "");
         concrete.Section = "";
         var (context, output) = CreateTagHelperContextAndOutput("button", inputAttributes);
@@ -330,7 +330,7 @@ public class GovAnalyticsTagHelperTests
     public async Task TagHelperSerializesThrowsParameterExceptionWhenMetricValueWithoutName(Type type)
     {
         // Arrange
-        var (concrete, inputAttributes, expectedPropertyMap) = GetExpectedAttributes(type);
+        var (concrete, inputAttributes, _) = GetExpectedAttributes(type);
         concrete.MetricName = "";
         concrete.MetricValue = 1;
         var (context, output) = CreateTagHelperContextAndOutput("button", inputAttributes);
@@ -347,7 +347,7 @@ public class GovAnalyticsTagHelperTests
     public async Task TagHelperSerializesThrowsParameterExceptionWhenMetricNameWithoutValue(Type type)
     {
         // Arrange
-        var (concrete, inputAttributes, expectedPropertyMap) = GetExpectedAttributes(type);
+        var (concrete, inputAttributes, _) = GetExpectedAttributes(type);
         concrete.MetricName = "Bobs";
         concrete.MetricValue = null;
         var (context, output) = CreateTagHelperContextAndOutput("button", inputAttributes);
