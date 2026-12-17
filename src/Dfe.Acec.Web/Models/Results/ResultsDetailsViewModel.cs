@@ -30,6 +30,7 @@ public class SchemeDetailsViewModel
     public string Starts { get; set; } = string.Empty;
     public string Ends { get; set; } = string.Empty;
     public List<SchemeCode> CanBeUsedWith { get; set; } = [];
+    public string AnalyticsActionPrefix { get; init; } = string.Empty;
 }
 
 public enum SchemeSectionType

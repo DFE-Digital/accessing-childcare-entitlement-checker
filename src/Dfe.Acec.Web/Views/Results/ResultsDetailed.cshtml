@@ -89,7 +89,7 @@
                     <div class="app-results-scheme">
                         <h3 class="govuk-heading-m"
                             govg4-section="scheme-results"
-                            govg4-action=@($"{scheme.Name}-impression")
+                            govg4-action=@($"{scheme.AnalyticsActionPrefix}_impression")
                             govg4-impression>
                             @scheme.Name
                         </h3>
@@ -168,7 +168,7 @@
                                        rel="noopener noreferrer"
 
                                        govg4-type="link"
-                                       govg4-action=@($"{scheme.Name}-link")
+                                       govg4-action=@($"{scheme.AnalyticsActionPrefix}_link")
                                        govg4-metric-name=@($"{scheme.SchemeCode}")
                                        govg4-metric-value=1
                                        govg4-section="scheme-results"

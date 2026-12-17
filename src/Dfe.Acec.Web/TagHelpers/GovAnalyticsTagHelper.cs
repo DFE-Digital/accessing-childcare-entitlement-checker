@@ -62,7 +62,7 @@ public abstract class GovTagHelperBase : TagHelper
 
             if (UiText.ContainsHtml())
             {
-                throw new GovAnalyticsMissingParamaterException(
+                throw new GovAnalyticsMissingParameterException(
                     $"'{_attributeName}' inferred 'govg4-ui-text' from child content containing HTML ('{UiText}'). Please specify 'govg4-ui-text' explicitly.");
             }
         }
@@ -78,14 +78,19 @@ public abstract class GovTagHelperBase : TagHelper
 
         if (string.IsNullOrWhiteSpace(Section))
         {
-            throw new GovAnalyticsMissingParamaterException(
+            throw new GovAnalyticsMissingParameterException(
                 $"'{_attributeName}' requires 'govg4-section'.");
         }
 
         if (string.IsNullOrWhiteSpace(Action))
         {
-            throw new GovAnalyticsMissingParamaterException(
+            throw new GovAnalyticsMissingParameterException(
                 "Analytics attribute requires 'govg4-action' and 'govg4-ui-text'");
+        }
+
+        if (!Action.IsSnakeCase())
+        {
+            throw new GovAnalyticInvalidParameterException($"Analytics attribute 'govg4-action' must use snake case, instead it was: {Action}");
         }
 
         var hasMetricName = !string.IsNullOrWhiteSpace(MetricName);
@@ -93,12 +98,12 @@ public abstract class GovTagHelperBase : TagHelper
 
         if (hasMetricName && !hasMetricValue)
         {
-            throw new GovAnalyticsMissingParamaterException(
+            throw new GovAnalyticsMissingParameterException(
                 "When setting 'govg4-metric-name', you must also provide 'govg4-metric-value'.");
         }
         if (!hasMetricName && hasMetricValue)
         {
-            throw new GovAnalyticsMissingParamaterException(
+            throw new GovAnalyticsMissingParameterException(
                 "When setting 'govg4-metric-value', you must also provide 'govg4-metric-name'.");
         }
     }
@@ -118,5 +123,7 @@ public abstract class GovTagHelperBase : TagHelper
 
     }
 
-    public class GovAnalyticsMissingParamaterException(string message) : InvalidOperationException("[GovAnalytics] " + message);
+    public class GovAnalyticsMissingParameterException(string message) : InvalidOperationException("[GovAnalytics] " + message);
+    public class GovAnalyticInvalidParameterException(string message) : InvalidOperationException("[GovAnalytics] " + message);
+
 }
