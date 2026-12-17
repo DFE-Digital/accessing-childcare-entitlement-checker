@@ -30,4 +30,5 @@ public class SchemeResultsViewModel
     public string Url { get; set; } = string.Empty;
     public string WhatYouGet { get; set; } = string.Empty;
     public string WhenToApply { get; set; } = string.Empty;
+    public string AnalyticsActionPrefix { get; init; } = string.Empty;
 }
