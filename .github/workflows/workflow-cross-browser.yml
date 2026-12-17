@@ -79,7 +79,7 @@ jobs:
           set -euo pipefail
           gh run download ${{ steps.get-run.outputs.RUN_ID }} -n build-dotnet-metadata -D metadata-dir
           gh run download ${{ steps.get-run.outputs.RUN_ID }} -n web-app -D web-app-dir
-          gh run download ${{ steps.get-run-outputs.RUN_ID }} -n unit-tests -D unit-dir
+          gh run download ${{ steps.get-run.outputs.RUN_ID }} -n unit-tests -D unit-dir
           gh run download ${{ steps.get-run.outputs.RUN_ID }} -n e2e-tests -D e2e-dir
           gh run download ${{ steps.get-run.outputs.RUN_ID }} -n a11y-tests -D a11y-dir
 

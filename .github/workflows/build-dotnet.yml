@@ -200,6 +200,13 @@ jobs:
           name: web-app
           path: web-app
 
+      - name: Upload unit tests
+        if: inputs.publish
+        uses: actions/upload-artifact@v7
+        with:
+          name: unit-tests
+          path: unit-tests
+
       # We must manually zip these directories before upload.
       # The actions/upload-artifact action's default folder upload behavior
       # excludes hidden directories (like the '.playwright' binaries folder).
