@@ -97,8 +97,20 @@
                     @foreach (var scheme in child.Schemes)
                     {
                         <tr class="govuk-table__row">
-                            <td class="govuk-table__cell">
-                                <a class="govuk-link" href="@scheme.Url" target="_blank" rel="noopener noreferrer">
+                            <td class="govuk-table__cell"
+                                govg4-section="scheme-summary-results"
+                                govg4-action=@($"{scheme.AnalyticsActionPrefix}_impression")
+                                govg4-impression
+                                >
+                                <a class="govuk-link" href="@scheme.Url" target="_blank" rel="noopener noreferrer"
+                                   govg4-type="link"
+                                   govg4-action=@($"{scheme.AnalyticsActionPrefix}_link")
+                                   govg4-metric-name=@scheme.SchemeCode
+                                   govg4-metric-value=1
+                                   govg4-ui-text=@scheme.Name
+                                   govg4-section="scheme-summary-results"
+                                   govg4-navigation
+                                >
                                     @scheme.Name
                                     <span class="govuk-visually-hidden">@Localizer["(opens in new tab)"]</span>
                                 </a>

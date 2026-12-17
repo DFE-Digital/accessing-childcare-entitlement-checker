@@ -39,6 +39,7 @@ public class EntitlementResponseToResultsSummaryViewModelMapper(
         return new SchemeResultsViewModel()
         {
             SchemeCode = schemeResult.SchemeCode,
+            AnalyticsActionPrefix = GetSchemeAnalyticsName(schemeResult.SchemeCode),
             Name = GetSchemeName(schemeResult.SchemeCode),
             Url = GetSchemeUrl(schemeResult.SchemeCode),
             WhatYouGet = GetSchemeDescription(schemeResult.SchemeCode),

@@ -154,19 +154,13 @@ public static class DocumentAsserts
             return false;
         }
 
-        AssertGtmTagCodeIsCorrect(gtmScript);
-        return true;
-    }
+        var gtmAnalyticsScript = scripts.FirstOrDefault(s => s.GetAttribute("src") == "/js/gov-analytics.js");
+        if (gtmAnalyticsScript == null)
+        {
+            return false;
+        }
 
-    [PublicAPI]
-    public static void AssertGtmTagCodeIsCorrect(IElement gtmScript)
-    {
-        // assert Listener for our tag helper 'data-govg4-event' attribute loaded (and cover any refactor mistakes)
-        Assert.Contains("DOMContentLoaded", gtmScript.TextContent);
-        Assert.Contains("addEventListener('click'", gtmScript.TextContent); //make sure we are doing something on click
-        Assert.Contains("data-govg4-event", gtmScript.TextContent); //make sure we are using the data-govg4-event
-        Assert.Contains("JSON.parse", gtmScript.TextContent); //make sure we are parsing
-        Assert.Contains("window['dataLayer'].push", gtmScript.TextContent); //make sure we are pushing to the datalayer
+        return true;
     }
 
     [PublicAPI]

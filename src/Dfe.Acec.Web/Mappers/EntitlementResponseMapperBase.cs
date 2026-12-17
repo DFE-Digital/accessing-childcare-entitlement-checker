@@ -62,6 +62,17 @@ public class EntitlementResponseMapperBase(IStringLocalizerFactory stringLocaliz
             _ => throw UnknownSchemeCode(schemeCode)
         };
 
+    protected static string GetSchemeAnalyticsName(SchemeCode schemeCode) => schemeCode switch
+    {
+        SchemeCode.TaxFreeChildcare => "tax_free_childcare",
+        SchemeCode.FifteenHoursUniversal => "fifteen_hours_universal",
+        SchemeCode.FifteenHoursForDisadvantagedChildren => "fifteen_hours_for_disadvantaged_children",
+        SchemeCode.UniversalCreditChildcare => "universal_credit_childcare",
+        SchemeCode.ThirtyHoursForWorkingFamilies => "thirty_hours_for_working_families",
+
+        _ => throw UnknownSchemeCode(schemeCode)
+    };
+
     private static ArgumentOutOfRangeException UnknownSchemeCode(SchemeCode schemeCode) =>
         new(
             nameof(schemeCode),
