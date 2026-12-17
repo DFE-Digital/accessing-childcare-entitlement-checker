@@ -272,4 +272,55 @@ public class GovAnalyticsTagHelperTests
         );
     }
 
+    [Theory]
+    [InlineData(typeof(GovSelectContentTagHelper))]
+    [InlineData(typeof(GovImpressionTagHelper))]
+    [InlineData(typeof(GovNavigationTagHelper))]
+    public async Task TagHelperSerializesThrowsInvalidExceptionWhenActionNotSnakeCase(Type type)
+    {
+        // Arrange
+        var (concrete, inputAttributes, expectedPropertyMap) = GetExpectedAttributes(type);
+        inputAttributes.SetAttribute("govg4-action", "NOTSNAKECASE");
+        concrete.Action = "NOTSNAKECASE";
+        var (context, output) = CreateTagHelperContextAndOutput("button", inputAttributes);
+
+        // Act
+        await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticInvalidParameterException>(async () =>
+            await concrete.ProcessAsync(context, output));
+    }
+
+    [Theory]
+    [InlineData(typeof(GovSelectContentTagHelper))]
+    [InlineData(typeof(GovImpressionTagHelper))]
+    [InlineData(typeof(GovNavigationTagHelper))]
+    public async Task TagHelperSerializesThrowsParameterExceptionWhenActionIsEmpty(Type type)
+    {
+        // Arrange
+        var (concrete, inputAttributes, expectedPropertyMap) = GetExpectedAttributes(type);
+        inputAttributes.SetAttribute("govg4-action", "");
+        concrete.Action = "";
+        var (context, output) = CreateTagHelperContextAndOutput("button", inputAttributes);
+
+        // Act
+        await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticsMissingParameterException>(async () =>
+            await concrete.ProcessAsync(context, output));
+    }
+
+    [Theory]
+    [InlineData(typeof(GovSelectContentTagHelper))]
+    [InlineData(typeof(GovImpressionTagHelper))]
+    [InlineData(typeof(GovNavigationTagHelper))]
+    public async Task TagHelperSerializesThrowsParameterExceptionWhenSectionIsEmpty(Type type)
+    {
+        // Arrange
+        var (concrete, inputAttributes, expectedPropertyMap) = GetExpectedAttributes(type);
+        inputAttributes.SetAttribute("govg4-action", "");
+        concrete.Section = "";
+        var (context, output) = CreateTagHelperContextAndOutput("button", inputAttributes);
+
+        // Act
+        await Assert.ThrowsAsync<GovTagHelperBase.GovAnalyticsMissingParameterException>(async () =>
+            await concrete.ProcessAsync(context, output));
+    }
+
 }
