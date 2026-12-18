@@ -25,7 +25,7 @@ public class ExternalLinkTests : IDisposable
             .Where(link => link != null)
             .Select(link => new TheoryDataRow<string>(link as string ?? ""));
 
-    [Theory(Skip = "These tests are only run in CI to avoid over-hitting the external sites", SkipWhen = "RunningInCi")]
+    [Theory(Skip = "These tests are only run in CI to avoid over-hitting the external sites", SkipUnless = "RunningInCi")]
     [Trait("NightlyOnly", "true")]
     [MemberData(nameof(AllExternalLinks))]
     public async Task LinkReturnsSuccessfulStatusCode(string link)

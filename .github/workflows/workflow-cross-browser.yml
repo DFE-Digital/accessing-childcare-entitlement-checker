@@ -121,11 +121,8 @@ jobs:
       checks: write
     needs: setup-environment
     steps:
-      - name: Checkout git metadata
+      - name: Checkout code
         uses: actions/checkout@v7
-        with:
-          sparse-checkout: .
-          sparse-checkout-cone-mode: false
 
       - name: Download metadata
         uses: actions/download-artifact@v8
@@ -143,19 +140,8 @@ jobs:
         with:
           dotnet-version: ${{ steps.metadata.outputs.dotnet_version }}
 
-      - name: Download Unit Tests
-        uses: actions/download-artifact@v8
-        with:
-          name: unit-tests
-          path: unit-tests
-
-      - name: Set execution permissions
-        run: chmod +x ./unit-tests/Dfe.Acec.Web.Tests.Unit
-
-      - name: Run Unit Tests
-        run: |
-          ./unit-tests/Dfe.Acec.Web.Tests.Unit \
-            --filter-trait "NightlyOnly=true"
+      - name: Run tests
+        run: dotnet test tests/Dfe.Acec.Web.Tests.Unit --filter-trait "NightlyOnly=true"
 
   e2e-tests:
     name: E2E Tests
