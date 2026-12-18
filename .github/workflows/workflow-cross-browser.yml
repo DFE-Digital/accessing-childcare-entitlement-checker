@@ -149,14 +149,12 @@ jobs:
           name: unit-tests
           path: unit-tests
 
+      - name: Set execution permissions
+        run: chmod +x ./unit-tests/Dfe.Acec.Web.Tests.Unit
+
       - name: Run Unit Tests
         run: |
-          dotnet test \
-            --test-modules "unit-tests/Dfe.Acec.Web.Tests.Unit.dll" \
-            --max-parallel-test-modules 3 \
-            --coverlet \
-            --coverlet-output-format opencover \
-            --coverlet-include "[Dfe.Acec.*]*" \
+          ./unit-tests/Dfe.Acec.Web.Tests.Unit \
             --filter-trait "NightlyOnly=true"
 
   e2e-tests:
