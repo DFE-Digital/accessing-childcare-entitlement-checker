@@ -16,7 +16,6 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   SOLUTION: Dfe.Acec.slnx
   WEB_APP: src/Dfe.Acec.Web/Dfe.Acec.Web.csproj
-  UNIT_TESTS: tests/Dfe.Acec.Web.Tests.Unit/Dfe.Acec.Web.Tests.Unit.csproj
   E2E_TESTS: tests/Dfe.Acec.Web.Tests.E2e/Dfe.Acec.Web.Tests.E2e.csproj
   A11Y_TESTS: tests/Dfe.Acec.Web.Tests.A11y/Dfe.Acec.Web.Tests.A11y.csproj
   CONFIGURATION: Release
@@ -156,14 +155,6 @@ jobs:
           -o web-app
           --no-build
 
-      - name: Publish Unit Tests
-        if: inputs.publish
-        run: >
-          dotnet publish ${{ env.UNIT_TESTS }}
-          -c ${{ env.CONFIGURATION}}
-          -o unit-tests
-          --no-build
-
       - name: Publish e2e Tests
         if: inputs.publish
         run: >
@@ -199,13 +190,6 @@ jobs:
         with:
           name: web-app
           path: web-app
-
-      - name: Upload unit tests
-        if: inputs.publish
-        uses: actions/upload-artifact@v7
-        with:
-          name: unit-tests
-          path: unit-tests
 
       # We must manually zip these directories before upload.
       # The actions/upload-artifact action's default folder upload behavior
