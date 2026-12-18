@@ -8,14 +8,29 @@ eleventyNavigation:
   parent: Runbooks
   key: Service shuttering
 ---
-Follow this runbook to shutter the web application and display a static, GOV.UK-branded "Service Unavailable" page. This is typically used during planned maintenance windows or during severe emergency service degradation.
+Follow this runbook to manually shutter the web application and display a static, GOV.UK-branded "Service Unavailable" page. This is typically used during planned maintenance windows or during severe emergency service degradation.
 
-Shuttering is controlled entirely via Azure Front Door routing. The static shutter page is hosted securely in a low-cost, locked-down Azure Storage Account container and is automatically kept up-to-date by the main CI/CD deployment pipeline.
+This project supports two different kinds of shuttering: Manual and Automatic
 
-We have two methods for toggling the shutter state:
+## Prerequisites
+- Admin access in GitHub
+
+## Manual Shuttering 
+
+Is controlled entirely via Azure Front Door routing. The static shutter page is hosted securely in a low-cost, locked-down Azure Storage Account container and is automatically kept up-to-date by the main CI/CD deployment pipeline.
+
+We have two methods for manually toggling the shutter state:
 
 1. **GitHub Actions Workflow (Recommended)** - Automated trigger using GitHub UI.
 2. **Azure Portal (ClickOps)** - Manual configuration through the Azure Portal interface.
+
+Note: Azure FD can take ~15 minutes to apply changes, due to cache clearance
+
+## Automatic Shuttering
+
+In the case where the main app service becomes unhealthy (is killed/stopped/consisently returns 500) then the site will automatically fall back to the static shutter page. This is immediate and does not take 15 minutes. 
+
+*in the event where you need rapid shuttering without 15 minute window, you can manually kill the service in azure* 
 
 ## Using GitHub Actions Workflow (Recommended)
 
