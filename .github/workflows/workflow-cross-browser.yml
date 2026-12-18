@@ -121,11 +121,8 @@ jobs:
       checks: write
     needs: setup-environment
     steps:
-      - name: Checkout git metadata
+      - name: Checkout code
         uses: actions/checkout@v7
-        with:
-          sparse-checkout: .
-          sparse-checkout-cone-mode: false
 
       - name: Download metadata
         uses: actions/download-artifact@v8
