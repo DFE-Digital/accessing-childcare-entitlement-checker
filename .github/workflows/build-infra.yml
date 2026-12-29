@@ -88,7 +88,7 @@ jobs:
             --output-file-path console,/results/results.xml
 
       - name: Publish Checkov results
-        uses: dorny/test-reporter@cfe4f467e06cc05e761e95598cef167f4cdde525
+        uses: dorny/test-reporter@14de1c42f731ff496d1e7aab59552145f4d84f13
         if: always()
         with:
           name: Checkov Scan Results
